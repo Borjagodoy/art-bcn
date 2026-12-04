@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Cita from '../components/Cita.astro';
+import concha from '../assets/nosotros/concha-alhambra.jpg';
+import { getArtistas, getCriticas, mezcla, porCuerda } from '../lib/datos';
+import { CONTACTO, CUERDAS, mailto, ruta, rutaArtista, rutaCuerda, t, type Lang } from '../lib/i18n';
+import { SITE } from '../../astro.config.mjs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = t[lang];
+const artistas = await getArtistas();
+const criticas = await getCriticas();
+const orden = mezcla(artistas);
+const filas = [0, 1, 2].map((k) => orden.filter((_, i) => i % 3 === k));
+const destacadas = criticas.filter((c) => c.data.destacada_home).slice(0, 2);
+const porId = new Map(artistas.map((a) => [a.id, a]));
+const anios = new Date().getFullYear() - CONTACTO.fundacion;
+const grupos = porCuerda(artistas);
+const otro = lang === 'es' ? 'en' : 'es';
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'artists.bcn',
+    url: new URL(ruta('inicio', lang), SITE).href,
+    inLanguage: lang,
+    publisher: { '@id': `${SITE}/#org` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: tx.nuestrasVoces,
+    itemListElement: orden.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(rutaArtista(a.id, lang), SITE).href, name: a.data.nombre })),
+  },
+];
+---
+<Base lang={lang} title={tx.meta.home} description={tx.meta.homeDesc} alt={ruta('inicio', otro)} activa="inicio" jsonld={jsonld}>
+  <section class="hero" aria-labelledby="h-hero">
+    <div class="muro" aria-hidden="true">
+      {filas.map((fila, f) => (
+        <div class="fila">
+          {[...fila, ...fila].map((a, i) => (
+            <Image src={a.data.retrato} alt="" widths={[160, 240]} sizes="(max-width: 760px) 140px, 26vh" loading={i < fila.length ? 'eager' : 'lazy'} fetchpriority={f === 1 && i < 3 ? 'high' : 'auto'} />
+          ))}
+        </div>
+      ))}
+    </div>
+    <div class="wrap hero-in">
+      <h1 id="h-hero"><span class="marca">artists.bcn</span><span class="sr"> · {tx.sector}</span></h1>
+      <p class="claim">{tx.claim}</p>
+      <p class="sub">{tx.heroSub}</p>
+      <div class="acciones">
+        <a class="btn inv" href={ruta('artistas', lang)}>{tx.verArtistas} <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn o claro" href={mailto(tx.programando)}>{tx.programandoCorto}</a>
+      </div>
+      <ul class="cifras">
+        <li><b>{artistas.length}</b><span>{tx.cifras.artistas}</span></li>
+        <li><b>{grupos.length}</b><span>{tx.cifras.cuerdas}</span></li>
+        <li><b>{criticas.length}</b><span>{tx.cifras.criticas}</span></li>
+        <li><b>{anios}</b><span>{tx.cifras.anios}</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-voces">
+    <div class="wrap">
+      <div class="sec-hd rv">
+        <div>
+          <span class="eyebrow">{tx.nav.artistas}</span>
+          <h2 id="h-voces">{tx.nuestrasVoces}</h2>
+        </div>
+        <p>{tx.vocesIntro}</p>
+      </div>
+      <ul class="chips" aria-label={tx.artistasTitulo}>
+        {grupos.map((g) => <li><a href={rutaCuerda(g.cuerda, lang)}>{tx.cuerdasPlural[g.cuerda]} <span class="n">{g.lista.length}</span></a></li>)}
+      </ul>
+      <ul class="rejilla">
+        {orden.map((a) => <li class="rv"><Card a={a} lang={lang} /></li>)}
+      </ul>
+      <p class="mas"><a class="btn o" href={ruta('artistas', lang)}>{tx.verTodos} <span class="ar" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  {destacadas.length > 0 && (
+    <section class="sec banda" aria-labelledby="h-criticas">
+      <div class="wrap">
+        <div class="sec-hd rv">
+          <div>
+            <span class="eyebrow">{tx.nav.criticas}</span>
+            <h2 id="h-criticas">{tx.dice}</h2>
+          </div>
+          <a class="btn o" href={ruta('criticas', lang)}>{tx.leerMas} <span class="ar" aria-hidden="true">→</span></a>
+        </div>
+        <div class="citas dos">
+          {destacadas.map((c) => <div class="rv"><Cita c={c} a={porId.get(c.data.artista.id)} lang={lang} /></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec" aria-labelledby="h-nosotros">
+    <div class="wrap dos-col">
+      <figure class="foto-bn rv">
+        <Image src={concha} alt={CONTACTO.fundadora} widths={[360, 560]} sizes="(max-width: 900px) 90vw, 30vw" />
+      </figure>
+      <div class="rv">
+        <span class="eyebrow">{tx.nav.nosotros}</span>
+        <h2 id="h-nosotros">{tx.nosotrosTitulo}</h2>
+        <p class="lead">{lang === 'es'
+          ? `artists.bcn nace en Barcelona en ${CONTACTO.fundacion} de la mano de ${CONTACTO.fundadora}. Acompañamos a cada artista de cerca, con honestidad y con la convicción de que una carrera se construye en equipo.`
+          : `artists.bcn was founded in Barcelona in ${CONTACTO.fundacion} by ${CONTACTO.fundadora}. We work closely with every artist, honestly, convinced that a career is built as a team.`}</p>
+        <a class="btn" href={ruta('nosotros', lang)}>{tx.nosotrosLeer} <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="h-cta">
+    <div class="wrap">
+      <h2 id="h-cta">{tx.programando}</h2>
+      <div>
+        <p>{tx.programandoTexto}</p>
+        <div class="acciones">
+          <a class="btn" href={mailto(tx.programando)}>{tx.solicitar} <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn o" href={`tel:${CONTACTO.telefonoHref}`}>{tx.llamar} {CONTACTO.telefono}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

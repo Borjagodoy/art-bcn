@@ -1,0 +1,14 @@
+---
+import { youtubeId } from '../lib/i18n';
+interface Props { url: string; titulo: string }
+const { url, titulo } = Astro.props;
+const id = youtubeId(url);
+---
+{id ? (
+  <button type="button" class="yt" data-id={id} aria-label={titulo}>
+    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" decoding="async" />
+    <span class="play" aria-hidden="true"></span>
+  </button>
+) : (
+  <a class="btn o" href={url} rel="noopener" target="_blank">{titulo}</a>
+)}

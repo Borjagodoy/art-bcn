@@ -1,0 +1,56 @@
+---
+import { SITE } from '../../astro.config.mjs';
+import { CONTACTO, t, type Lang } from '../lib/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  path: string;
+  alt?: string;
+  image?: string;
+  jsonld?: object[];
+  type?: string;
+}
+const { title, description, lang, path, alt, image = '/og.jpg', jsonld = [], type = 'website' } = Astro.props;
+const url = new URL(path, SITE).href;
+const es = lang === 'es' ? path : alt;
+const en = lang === 'en' ? path : alt;
+const img = new URL(image, SITE).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE}/#org`,
+  name: 'artists.bcn management',
+  alternateName: 'artists.bcn',
+  url: `${SITE}/`,
+  logo: `${SITE}/logo.png`,
+  foundingDate: String(CONTACTO.fundacion),
+  founder: { '@type': 'Person', name: CONTACTO.fundadora },
+  email: CONTACTO.email,
+  telephone: CONTACTO.telefonoHref,
+  address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
+  knowsAbout: ['Ópera', 'Opera', 'Música clásica', 'Artist management'],
+};
+const ld = [org, ...jsonld];
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+{es && <link rel="alternate" hreflang="es" href={new URL(es, SITE).href} />}
+{en && <link rel="alternate" hreflang="en" href={new URL(en, SITE).href} />}
+{es && <link rel="alternate" hreflang="x-default" href={new URL(es, SITE).href} />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="artists.bcn" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:image" content={img} />
+<meta property="og:locale" content={t[lang].locale} />
+<meta property="og:locale:alternate" content={t[lang === 'es' ? 'en' : 'es'].locale} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={img} />
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />

@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import type { Artista } from '../lib/datos';
+import { rutaArtista, t, type Lang } from '../lib/i18n';
+interface Props { a: Artista; lang: Lang; eager?: boolean; nota?: boolean }
+const { a, lang, eager = false, nota = false } = Astro.props;
+const tx = t[lang];
+const rol = (lang === 'en' && a.data.rol_en) || a.data.rol;
+const marca = { espana: '*', 'general-manager': '**', opera: '***' } as const;
+---
+<a class="card" href={rutaArtista(a.id, lang)}>
+  <span class="fr">
+    <Image src={a.data.retrato} alt={`${a.data.nombre}, ${rol}`} widths={[240, 360, 480]} sizes="(max-width: 760px) 46vw, 240px" loading={eager ? 'eager' : 'lazy'} />
+    <span class="vr" aria-hidden="true">{lang === 'es' ? 'Ver ficha' : 'View profile'} →</span>
+  </span>
+  <span class="nm">{a.data.nombre}{nota && a.data.nota && <sup class="nota" title={tx.notas[a.data.nota]}>{marca[a.data.nota]}</sup>}</span>
+  <span class="rl">{rol}</span>
+</a>

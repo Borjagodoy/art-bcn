@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import { getArtistas, porCuerda } from '../lib/datos';
+import { ruta, rutaArtista, t, type Lang } from '../lib/i18n';
+import { SITE } from '../../astro.config.mjs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = t[lang];
+const artistas = await getArtistas();
+const grupos = porCuerda(artistas);
+const otro = lang === 'es' ? 'en' : 'es';
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: tx.artistasTitulo,
+    url: new URL(ruta('artistas', lang), SITE).href,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: artistas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(rutaArtista(a.id, lang), SITE).href, name: a.data.nombre })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: tx.nav.inicio, item: new URL(ruta('inicio', lang), SITE).href },
+      { '@type': 'ListItem', position: 2, name: tx.artistasTitulo, item: new URL(ruta('artistas', lang), SITE).href },
+    ],
+  },
+];
+let primero = true;
+---
+<Base lang={lang} title={tx.meta.artistas} description={tx.meta.artistasDesc} alt={ruta('artistas', otro)} activa="artistas" jsonld={jsonld}>
+  <header class="wrap pg-hd">
+    <h1>{tx.artistasTitulo}</h1>
+    <p>{tx.artistasIntro}</p>
+  </header>
+  <div class="wrap">
+    <ul class="chips" aria-label={lang === 'es' ? 'Ir a una cuerda' : 'Jump to voice type'}>
+      {grupos.map((g) => <li><a href={`#${g.cuerda}`}>{tx.cuerdasPlural[g.cuerda]} <span class="n">{g.lista.length}</span></a></li>)}
+    </ul>
+    {grupos.map((g) => (
+      <section class="grupo" id={g.cuerda} aria-labelledby={`h-${g.cuerda}`}>
+        <h2 id={`h-${g.cuerda}`}>{tx.cuerdasPlural[g.cuerda]} <small>{g.lista.length}</small></h2>
+        <ul class="rejilla">
+          {g.lista.map((a) => {
+            const eager = primero; primero = false;
+            return <li class="rv"><Card a={a} lang={lang} nota eager={eager} /></li>;
+          })}
+        </ul>
+      </section>
+    ))}
+    <ul class="leyenda">
+      <li>* {tx.notas.espana}</li>
+      <li>** {tx.notas['general-manager']}</li>
+      <li>*** {tx.notas.opera}</li>
+    </ul>
+  </div>
+  <div class="sec"></div>
+</Base>

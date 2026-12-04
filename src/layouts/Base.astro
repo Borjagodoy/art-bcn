@@ -1,0 +1,102 @@
+---
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import Seo from '../components/Seo.astro';
+import logoNegro from '../assets/logo-negro.png';
+import logoBlanco from '../assets/logo-blanco.png';
+import { CONTACTO, mailto, ruta, t, type Lang, type Ruta } from '../lib/i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  alt?: string;
+  activa?: Ruta;
+  tema?: 'dark' | 'light';
+  image?: string;
+  jsonld?: object[];
+  type?: string;
+}
+const { lang, alt, activa, tema = 'dark', ...seo } = Astro.props;
+const tx = t[lang];
+const path = Astro.url.pathname;
+const otro: Lang = lang === 'es' ? 'en' : 'es';
+const altHref = alt ?? ruta('inicio', otro);
+const nav: Ruta[] = ['artistas', 'criticas', 'nosotros'];
+const anio = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={lang} data-theme={tema}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={tema === 'dark' ? '#000000' : '#ffffff'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/krona-one-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <Seo {...seo} lang={lang} path={path} alt={alt} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{tx.saltar}</a>
+    <header class="hd">
+      <div class="wrap">
+        <a class="logo" href={ruta('inicio', lang)} aria-label={tx.logo}>
+          <Image src={tema === 'dark' ? logoBlanco : logoNegro} alt="" width={140} height={30} loading="eager" />
+        </a>
+        <nav class="nav" aria-label={tx.menu}>
+          {nav.map((r) => (
+            <a href={ruta(r, lang)} aria-current={activa === r ? 'page' : undefined}>{tx.nav[r]}</a>
+          ))}
+          <a class="lang" href={altHref} hreflang={otro} lang={otro}>{tx.otroIdioma}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="ft">
+      <div class="wrap">
+        <div>
+          <b>artists.bcn</b>
+          <p>{tx.sector}. {CONTACTO.ciudad}, {lang === 'es' ? 'desde' : 'since'} {CONTACTO.fundacion}.</p>
+          <a class="btn sm" href={mailto(tx.programando)}>{tx.solicitar} <span class="ar" aria-hidden="true">→</span></a>
+        </div>
+        <div>
+          <b>{lang === 'es' ? 'Contacto' : 'Contact'}</b>
+          <ul>
+            <li>{CONTACTO.fundadora}</li>
+            <li><a href={`mailto:${CONTACTO.email}`}>{CONTACTO.email}</a></li>
+            <li><a href={`tel:${CONTACTO.telefonoHref}`}>{CONTACTO.telefono}</a></li>
+          </ul>
+        </div>
+        <div>
+          <b>{lang === 'es' ? 'Explora' : 'Explore'}</b>
+          <ul>
+            {nav.map((r) => <li><a href={ruta(r, lang)}>{tx.nav[r]}</a></li>)}
+          </ul>
+        </div>
+        <p class="legal">© {anio} artists.bcn management · {tx.pie} · Barcelona</p>
+      </div>
+    </footer>
+    <script>
+      const io = 'IntersectionObserver' in window
+        ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io!.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' })
+        : null;
+      document.querySelectorAll('.rv').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+      document.addEventListener('click', (ev) => {
+        const b = (ev.target as Element).closest<HTMLButtonElement>('button.yt[data-id]');
+        if (!b) return;
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;
+        f.title = b.getAttribute('aria-label') ?? 'YouTube';
+        f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        b.replaceChildren(f);
+        b.removeAttribute('data-id');
+      });
+    </script>
+  </body>
+</html>

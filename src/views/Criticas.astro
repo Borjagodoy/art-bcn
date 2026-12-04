@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Cita from '../components/Cita.astro';
+import { getArtistas, getCriticas, obraDe, teatroDe } from '../lib/datos';
+import { ruta, rutaArtista, t, type Lang } from '../lib/i18n';
+import { SITE } from '../../astro.config.mjs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = t[lang];
+const artistas = await getArtistas();
+const porId = new Map(artistas.map((a) => [a.id, a]));
+const criticas = (await getCriticas()).filter((c) => c.data.en_pagina_criticas);
+const grupos = new Map<string, typeof criticas>();
+for (const c of criticas) {
+  const k = `${c.data.artista.id}|${c.data.obra}|${c.data.teatro}`;
+  grupos.set(k, [...(grupos.get(k) ?? []), c]);
+}
+const otro = lang === 'es' ? 'en' : 'es';
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: tx.nav.inicio, item: new URL(ruta('inicio', lang), SITE).href },
+      { '@type': 'ListItem', position: 2, name: tx.criticasTitulo, item: new URL(ruta('criticas', lang), SITE).href },
+    ],
+  },
+];
+---
+<Base lang={lang} title={tx.meta.criticas} description={tx.meta.criticasDesc} alt={ruta('criticas', otro)} activa="criticas" jsonld={jsonld}>
+  <header class="wrap pg-hd">
+    <h1>{tx.criticasTitulo}</h1>
+    <p>{tx.criticasIntro}</p>
+  </header>
+  <div class="wrap">
+    {[...grupos.values()].map((lista) => {
+      const c0 = lista[0];
+      const a = porId.get(c0.data.artista.id);
+      return (
+        <section class="produccion rv">
+          <div>
+            <h2>{a ? <a href={rutaArtista(a.id, lang)}>{a.data.nombre}</a> : c0.data.artista.id}</h2>
+            <p class="lugar"><i>{obraDe(c0, lang)}</i><br />{teatroDe(c0, lang)}</p>
+          </div>
+          <div class="citas">
+            {lista.map((c) => <Cita c={c} a={a} lang={lang} produccion={false} />)}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+  <div class="sec"></div>
+</Base>

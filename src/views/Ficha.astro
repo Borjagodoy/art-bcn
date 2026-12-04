@@ -1,0 +1,136 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Cita from '../components/Cita.astro';
+import Video from '../components/Video.astro';
+import { bioDe, bioHtml, getArtistas, getCriticas, obraPartes, resumen, type Artista } from '../lib/datos';
+import { mailto, ruta, rutaArtista, rutaCuerda, t, type Lang } from '../lib/i18n';
+import { SITE } from '../../astro.config.mjs';
+
+interface Props { a: Artista; lang: Lang }
+const { a, lang } = Astro.props;
+const tx = t[lang];
+const d = a.data;
+const rol = (lang === 'en' && d.rol_en) || d.rol;
+const bio = await bioDe(a, lang);
+const todos = await getArtistas();
+const i = todos.findIndex((x) => x.id === a.id);
+const prev = todos[(i - 1 + todos.length) % todos.length];
+const next = todos[(i + 1) % todos.length];
+const misma = todos.filter((x) => x.data.cuerda === d.cuerda && x.id !== a.id).slice(0, 4);
+const criticas = (await getCriticas()).filter((c) => c.data.artista.id === a.id);
+const lineas = d.lineas_nombre ?? [d.nombre];
+const web = (lang === 'en' && d.web_en) || d.web;
+const otro = lang === 'es' ? 'en' : 'es';
+const desc = bio.trim() ? resumen(bio) : `${d.nombre}, ${rol.toLowerCase()}. ${tx.sector} · artists.bcn`;
+const url = new URL(rutaArtista(a.id, lang), SITE).href;
+const cvPrincipal = lang === 'en' ? d.cv_en ?? d.cv_es : d.cv_es ?? d.cv_en;
+const cvOtro = lang === 'en' ? d.cv_es : d.cv_en;
+const banner = await getImage({ src: d.banner, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${url}#persona`,
+    name: d.nombre,
+    jobTitle: rol,
+    description: desc,
+    url,
+    image: new URL(banner.src, SITE).href,
+    sameAs: [d.web, d.web_en].filter(Boolean),
+    subjectOf: d.videos.map((v) => ({ '@type': 'VideoObject', name: `${d.nombre} · ${tx.videos}`, url: v, embedUrl: v })),
+    affiliation: { '@id': `${SITE}/#org` },
+    knowsAbout: d.repertorio.flatMap((r) => r.obras.map((o) => obraPartes(o).titulo)).slice(0, 20),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: tx.nav.inicio, item: new URL(ruta('inicio', lang), SITE).href },
+      { '@type': 'ListItem', position: 2, name: tx.artistasTitulo, item: new URL(ruta('artistas', lang), SITE).href },
+      { '@type': 'ListItem', position: 3, name: d.nombre, item: url },
+    ],
+  },
+];
+---
+<Base lang={lang} title={`${d.nombre} · ${rol} · artists.bcn`} description={desc} alt={rutaArtista(a.id, otro)} activa="artistas" tema="light" image={banner.src} type="profile" jsonld={jsonld}>
+  <div class="banner">
+    <Image src={d.banner} alt={`${d.nombre}`} widths={[640, 960, 1440, 1600]} sizes="100vw" loading="eager" fetchpriority="high" style={`object-position:${d.foco_banner}`} />
+  </div>
+  <div class="wrap">
+    <nav class="migas" aria-label={lang === 'es' ? 'Migas de pan' : 'Breadcrumb'}>
+      <ol>
+        <li><a href={ruta('inicio', lang)}>{tx.nav.inicio}</a></li>
+        <li><a href={ruta('artistas', lang)}>{tx.artistasTitulo}</a></li>
+        <li><a href={rutaCuerda(d.cuerda, lang)}>{tx.cuerdasPlural[d.cuerda]}</a></li>
+        <li aria-current="page">{d.nombre}</li>
+      </ol>
+    </nav>
+    <header class="ficha-hd">
+      <div>
+        <h1>{lineas.map((l, k) => <>{k > 0 && <br />}{l}</>)}</h1>
+        <p class="rol">{rol}{d.nota && <> · {tx.notas[d.nota]}</>}</p>
+      </div>
+      <div class="acciones">
+        <a class="btn" href={mailto(`${tx.dossier}: ${d.nombre}`)}>{tx.dossier} <span class="ar" aria-hidden="true">→</span></a>
+        {cvPrincipal && <a class="btn o" href={cvPrincipal} download>{tx.cv} <small>PDF</small></a>}
+        {cvOtro && <a class="btn o sm" href={cvOtro} download hreflang={otro}>{tx.cvEn}</a>}
+      </div>
+    </header>
+
+    <div class="ficha-cuerpo">
+      <section class="bio" aria-labelledby="h-bio">
+        <h2 id="h-bio" class="sr">{tx.bio}</h2>
+        {bio.trim() ? <Fragment set:html={bioHtml(bio, d.nombre)} /> : <p>{tx.proximamente}</p>}
+      </section>
+      <aside class="lado">
+        {d.repertorio.length > 0 && (
+          <section aria-labelledby="h-rep">
+            <h2 id="h-rep">{tx.repertorio}</h2>
+            {d.repertorio.map((r) => (
+              <div class="rep">
+                {d.repertorio.length > 1 && <h3>{(lang === 'en' && r.tipo_en) || r.tipo}</h3>}
+                <ul>
+                  {r.obras.map((o) => { const p = obraPartes(o); return <li><i>{p.titulo}</i>{p.extra && <span>{p.extra}</span>}</li>; })}
+                </ul>
+              </div>
+            ))}
+          </section>
+        )}
+        {web && <p class="web"><a class="btn o sm" href={web} rel="noopener" target="_blank">{tx.web} ↗</a></p>}
+      </aside>
+    </div>
+
+    {d.videos.length > 0 && (
+      <section class="bloque" aria-labelledby="h-videos">
+        <h2 id="h-videos">{tx.videos}</h2>
+        <div class={`videos n${Math.min(d.videos.length, 2)}`}>
+          {d.videos.map((v, k) => <Video url={v} titulo={`${tx.verVideo}: ${d.nombre}${d.videos.length > 1 ? ` (${k + 1})` : ''}`} />)}
+        </div>
+      </section>
+    )}
+
+    {criticas.length > 0 && (
+      <section class="bloque" aria-labelledby="h-criticas">
+        <h2 id="h-criticas">{tx.criticasDe}</h2>
+        <div class={`citas${criticas.length > 1 ? ' dos' : ''}`}>
+          {criticas.map((c) => <div class="rv"><Cita c={c} a={a} lang={lang} enlace={false} /></div>)}
+        </div>
+      </section>
+    )}
+
+    {misma.length > 0 && (
+      <section class="bloque" aria-labelledby="h-mas">
+        <h2 id="h-mas">{tx.masCuerda}: {tx.cuerdasPlural[d.cuerda]}</h2>
+        <ul class="rejilla">{misma.map((x) => <li><Card a={x} lang={lang} /></li>)}</ul>
+      </section>
+    )}
+
+    <nav class="nav-art" aria-label={tx.artistasTitulo}>
+      <a href={rutaArtista(prev.id, lang)} rel="prev"><small>← {tx.anterior}</small><b>{prev.data.nombre}</b></a>
+      <a href={rutaArtista(next.id, lang)} rel="next"><small>{tx.siguiente} →</small><b>{next.data.nombre}</b></a>
+    </nav>
+  </div>
+</Base>

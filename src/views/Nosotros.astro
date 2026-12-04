@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import concha from '../assets/nosotros/concha-alhambra.jpg';
+import { CONTACTO, mailto, ruta, t, type Lang } from '../lib/i18n';
+import { SITE } from '../../astro.config.mjs';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = t[lang];
+const pagina = (await getCollection('paginas')).find((p) => p.filePath?.endsWith(`nosotros.${lang}.md`));
+if (!pagina) throw new Error(`Falta src/content/paginas/nosotros.${lang}.md`);
+const { Content } = await render(pagina);
+const fotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/nosotros/familia-*.jpg', { eager: true })).map((m) => m.default);
+const otro = lang === 'es' ? 'en' : 'es';
+const jsonld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: pagina.data.titulo,
+    url: new URL(ruta('nosotros', lang), SITE).href,
+    about: { '@id': `${SITE}/#org` },
+  },
+];
+---
+<Base lang={lang} title={`${pagina.data.titulo} · artists.bcn`} description={pagina.data.descripcion ?? tx.meta.homeDesc} alt={ruta('nosotros', otro)} activa="nosotros" jsonld={jsonld}>
+  <header class="wrap pg-hd">
+    <h1>{tx.nosotrosTitulo}</h1>
+  </header>
+  <div class="wrap dos-col" style="align-items:start">
+    <figure class="foto-bn">
+      <Image src={concha} alt={CONTACTO.fundadora} widths={[360, 560]} sizes="(max-width: 900px) 90vw, 30vw" loading="eager" />
+    </figure>
+    <div class="texto-largo">
+      <Content />
+      <p class="firma">{CONTACTO.fundadora}</p>
+    </div>
+  </div>
+  <section class="sec" aria-labelledby="h-familia">
+    <div class="wrap">
+      <h2 id="h-familia" class="familia">{tx.familia}</h2>
+      <div class="collage">
+        {fotos.map((f) => <Image src={f} alt="" widths={[320, 480]} sizes="(max-width: 760px) 90vw, 30vw" />)}
+      </div>
+    </div>
+  </section>
+  <section class="cta" aria-labelledby="h-cta">
+    <div class="wrap">
+      <h2 id="h-cta">{tx.programando}</h2>
+      <div>
+        <p>{tx.programandoTexto}</p>
+        <div class="acciones">
+          <a class="btn" href={mailto(tx.programando)}>{tx.solicitar} <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn o" href={`tel:${CONTACTO.telefonoHref}`}>{tx.llamar} {CONTACTO.telefono}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

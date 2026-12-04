@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { ruta, t } from '../lib/i18n';
+const tx = t.es;
+---
+<Base lang="es" title={`${tx.noEncontrada} · artists.bcn`} description={tx.noEncontradaTexto}>
+  <section class="wrap pg-hd" style="min-height:60vh">
+    <h1>404</h1>
+    <h2 style="margin-top:1.5rem;font-size:clamp(1.4rem,3vw,2.2rem)">{tx.noEncontrada}</h2>
+    <p>{tx.noEncontradaTexto}</p>
+    <p lang="en">{t.en.noEncontrada}. {t.en.noEncontradaTexto}</p>
+    <div class="acciones" style="margin-top:2rem">
+      <a class="btn" href={ruta('inicio', 'es')}>{tx.volverInicio}</a>
+      <a class="btn o" href={ruta('artistas', 'es')}>{tx.verArtistas}</a>
+      <a class="btn o" href={ruta('inicio', 'en')} lang="en">English</a>
+    </div>
+  </section>
+</Base>

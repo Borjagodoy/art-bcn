@@ -1,0 +1,17 @@
+---
+import { citaHtml, obraDe, teatroDe, type Artista, type Critica } from '../lib/datos';
+import { formatoFecha, rutaArtista, t, type Lang } from '../lib/i18n';
+interface Props { c: Critica; a?: Artista; lang: Lang; enlace?: boolean; produccion?: boolean }
+const { c, a, lang, enlace = true, produccion = true } = Astro.props;
+const tx = t[lang];
+---
+<blockquote class="cita">
+  <p set:html={citaHtml(c, a, lang)} />
+  <footer>
+    <cite>{c.data.medio}</cite>{c.data.autor && <> · {c.data.autor}</>}
+    {produccion && (
+      <><br />{tx.sobre} {a && enlace ? <a href={rutaArtista(a.id, lang)}>{a.data.nombre}</a> : a?.data.nombre} · <i>{obraDe(c, lang)}</i>, {teatroDe(c, lang)}</>
+    )}
+    <br /><time datetime={c.data.fecha.toISOString().slice(0, 10)}>{formatoFecha(c.data.fecha, lang)}</time>
+  </footer>
+</blockquote>

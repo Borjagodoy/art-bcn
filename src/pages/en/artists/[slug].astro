@@ -1,0 +1,8 @@
+---
+import V from '../../../views/Ficha.astro';
+import { getArtistas } from '../../../lib/datos';
+export async function getStaticPaths() {
+  return (await getArtistas()).map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+---
+<V a={Astro.props.a} lang="en" />
