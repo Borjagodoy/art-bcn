@@ -26,7 +26,6 @@ const otro = lang === 'es' ? 'en' : 'es';
 const desc = bio.trim() ? resumen(bio) : `${d.nombre}, ${rol.toLowerCase()}. ${tx.sector} · artists.bcn`;
 const url = new URL(rutaArtista(a.id, lang), SITE).href;
 const cvPrincipal = lang === 'en' ? d.cv_en ?? d.cv_es : d.cv_es ?? d.cv_en;
-const cvOtro = lang === 'en' ? d.cv_es : d.cv_en;
 const banner = await getImage({ src: d.banner, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
 const jsonld = [
@@ -55,7 +54,7 @@ const jsonld = [
   },
 ];
 ---
-<Base lang={lang} title={`${d.nombre} · ${rol} · artists.bcn`} description={desc} alt={rutaArtista(a.id, otro)} activa="artistas" tema="light" image={banner.src} type="profile" jsonld={jsonld}>
+<Base lang={lang} title={`${d.nombre} · ${rol} · artists.bcn`} description={desc} alt={rutaArtista(a.id, otro)} activa="artistas" image={banner.src} type="profile" jsonld={jsonld}>
   <div class="banner">
     <Image src={d.banner} alt={`${d.nombre}`} widths={[640, 960, 1440, 1600]} sizes="100vw" loading="eager" fetchpriority="high" style={`object-position:${d.foco_banner}`} />
   </div>
@@ -73,11 +72,7 @@ const jsonld = [
         <h1>{lineas.map((l, k) => <>{k > 0 && <br />}{l}</>)}</h1>
         <p class="rol">{rol}{d.nota && <> · {tx.notas[d.nota]}</>}</p>
       </div>
-      <div class="acciones">
-        <a class="btn" href={mailto(`${tx.dossier}: ${d.nombre}`)}>{tx.dossier} <span class="ar" aria-hidden="true">→</span></a>
-        {cvPrincipal && <a class="btn o" href={cvPrincipal} download>{tx.cv} <small>PDF</small></a>}
-        {cvOtro && <a class="btn o sm" href={cvOtro} download hreflang={otro}>{tx.cvEn}</a>}
-      </div>
+      {cvPrincipal && <p class="descarga"><a class="enlace" href={cvPrincipal} download>{tx.cv} <small>PDF</small> ↓</a></p>}
     </header>
 
     <div class="ficha-cuerpo">

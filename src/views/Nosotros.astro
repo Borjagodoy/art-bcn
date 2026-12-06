@@ -45,16 +45,12 @@ const jsonld = [
       </div>
     </div>
   </section>
-  <section class="cta" aria-labelledby="h-cta">
-    <div class="wrap">
-      <h2 id="h-cta">{tx.programando}</h2>
-      <div>
-        <p>{tx.programandoTexto}</p>
-        <div class="acciones">
-          <a class="btn" href={mailto(tx.programando)}>{tx.solicitar} <span class="ar" aria-hidden="true">→</span></a>
-          <a class="btn o" href={`tel:${CONTACTO.telefonoHref}`}>{tx.llamar} {CONTACTO.telefono}</a>
-        </div>
-      </div>
+  <section class="wrap texto-sec" aria-labelledby="h-cta">
+    <h2 id="h-cta" class="rotulo">{tx.programandoCorto}</h2>
+    <div>
+      <p class="grande">{tx.programando}</p>
+      <p>{tx.programandoTexto}</p>
+      <p class="contacto"><a href={mailto(tx.programando)}>{CONTACTO.email}</a><br /><a href={`tel:${CONTACTO.telefonoHref}`}>{CONTACTO.telefono}</a></p>
     </div>
   </section>
 </Base>

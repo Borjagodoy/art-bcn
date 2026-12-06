@@ -17,7 +17,7 @@ interface Props {
   jsonld?: object[];
   type?: string;
 }
-const { lang, alt, activa, tema = 'dark', ...seo } = Astro.props;
+const { lang, alt, activa, tema = 'light', ...seo } = Astro.props;
 const tx = t[lang];
 const path = Astro.url.pathname;
 const otro: Lang = lang === 'es' ? 'en' : 'es';
@@ -62,7 +62,7 @@ const anio = new Date().getFullYear();
         <div>
           <b>artists.bcn</b>
           <p>{tx.sector}. {CONTACTO.ciudad}, {lang === 'es' ? 'desde' : 'since'} {CONTACTO.fundacion}.</p>
-          <a class="btn sm" href={mailto(tx.programando)}>{tx.solicitar} <span class="ar" aria-hidden="true">→</span></a>
+          <a class="enlace" href={mailto(tx.programando)}>{tx.solicitar} →</a>
         </div>
         <div>
           <b>{lang === 'es' ? 'Contacto' : 'Contact'}</b>
