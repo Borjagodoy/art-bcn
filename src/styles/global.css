@@ -544,3 +544,4 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 html { background: #fff; color-scheme: light; }
 .banner { background: #fff; }
 .yt img { filter: none; opacity: 1; }
+.ph .fr, .ph:hover .fr, .ph:focus-visible .fr { border: 1px solid #fff; }
