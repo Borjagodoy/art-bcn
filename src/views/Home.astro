@@ -34,7 +34,7 @@ const jsonld = [
     </h1>
   </section>
 
-  <section class="voces" data-tono="oscuro" aria-labelledby="h-voces">
+  <section class="voces" data-tono="claro" aria-labelledby="h-voces">
     <div class="wrap voces-hd">
       <h2 id="h-voces" class="rotulo">{tx.nuestrasVoces}</h2>
       <a class="enlace" href={ruta('artistas', lang)}>{tx.verTodos} →</a>
@@ -55,12 +55,6 @@ const jsonld = [
       </div>
     </div>
   </section>
-
-  <div class="cinta" data-tono="oscuro" aria-hidden="true">
-    {[0, 1].map((k) => (
-      <p class={`cinta-l c${k}`}>{[...Array(3)].flatMap(() => (lang === 'es' ? ['Ópera', 'Zarzuela', 'Oratorio', 'Sinfónico', 'Lied', 'Dirección'] : ['Opera', 'Zarzuela', 'Oratorio', 'Symphonic', 'Lied', 'Conducting'])).map((g, j) => <span class={j % 2 ? 'hueca' : ''}>{g}</span>)}</p>
-    ))}
-  </div>
 
   {destacada && (
     <section class="wrap destacada" data-tono="oro" aria-labelledby="h-criticas">
