@@ -473,21 +473,22 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 /* 2026-12-12: aire sobre los enlaces de cierre de sección */
 .destacada > p:last-child, .texto-sec > div > p:last-child { margin-top: calc(clamp(1.5rem, 3vw, 2.5rem) + 5px); }
 
-/* 2026-12-12: Artistas en acordeón por cuerda, como en la web anterior */
-.acc { border-top: 1px solid var(--ink); }
+/* 2026-12-12: Artistas en acordeón por cuerda, igual que la web anterior */
+.acc { width: 100%; border-top: 1px solid var(--ink); }
 .ac { border-bottom: 1px solid var(--hair); }
-.ac summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: clamp(1.1rem, 2.4vw, 1.7rem) 0; font: 400 clamp(1.5rem, 3.6vw, 2.8rem)/1.1 var(--display); letter-spacing: -0.04em; color: var(--ink); transition: color .25s; }
-.ac summary::-webkit-details-marker { display: none; }
-.ac summary:hover, .ac[open] summary { color: var(--ink); }
-.ac summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.ac > button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem; background: none; border: 0; color: var(--ink); text-align: left; padding: 1.1rem 0; cursor: pointer; font: 400 clamp(1.1rem, 2.8vw, 2.2rem)/1.2 var(--display); letter-spacing: -.02em; transition: padding .2s, background .2s, color .2s; }
+.ac > button:hover, .ac > button:focus-visible { background: var(--ink); color: var(--bg); padding-left: 1rem; padding-right: 1rem; }
 .pm { position: relative; width: 1.1rem; height: 1.1rem; flex: none; }
-.pm::before, .pm::after { content: ""; position: absolute; left: 0; top: 50%; width: 100%; height: 2px; background: currentColor; transition: transform .35s var(--ease); }
-.pm::after { transform: rotate(90deg); }
-.ac[open] .pm::after { transform: rotate(0); }
-.ac .panel ul { list-style: none; margin: 0; padding: 0 0 clamp(1.4rem, 3vw, 2.2rem); columns: 2 16rem; column-gap: 2rem; }
-.ac .panel li { break-inside: avoid; }
-.ac .panel a { display: inline-block; padding: .3rem 0; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s var(--ease); }
-.ac .panel a:hover, .ac .panel a:focus-visible { background-size: 100% 1px; }
-.ac .panel sup { font-size: .65em; margin-left: .1em; color: var(--mut); }
-@media (prefers-reduced-motion: no-preference) { .ac[open] .panel { animation: aparece .45s var(--ease) both; } }
-.acc + .leyenda { margin-top: 2rem; }
+.pm::before, .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: currentColor; transform: translateY(-50%); }
+.pm::after { transform: translateY(-50%) rotate(90deg); transition: transform .2s; }
+.ac.open .pm::after { transform: translateY(-50%) rotate(0); }
+.ac .panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.ac.open .panel { grid-template-rows: 1fr; }
+.ac .panel > ul { min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 0; visibility: hidden; transition: visibility .3s; }
+.ac.open .panel > ul { visibility: visible; }
+.ac .panel li:first-child a { margin-top: .4rem; }
+.ac .panel li:last-child a { margin-bottom: 1.4rem; }
+.ac .panel a { display: block; padding: .4rem 0 .4rem 1rem; color: var(--ink); text-decoration: none; font: 400 clamp(1.05rem, 2.2vw, 1.6rem)/1.2 var(--display); letter-spacing: -.02em; }
+.ac .panel a:hover, .ac .panel a:focus-visible { text-decoration: underline; text-underline-offset: .3em; }
+.ac .panel sup { font-size: .55em; margin-left: .25em; line-height: 0; }
+.acc + .leyenda { margin-top: 2.5rem; }

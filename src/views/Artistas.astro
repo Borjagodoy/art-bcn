@@ -40,16 +40,16 @@ const usadas = (Object.keys(marca) as (keyof typeof marca)[]).filter((k) => arti
   <div class="wrap">
     <div class="acc">
       {grupos.map((g) => (
-        <details class="ac" id={g.cuerda}>
-          <summary><span>{tx.cuerdasPlural[g.cuerda]}</span><span class="pm" aria-hidden="true"></span></summary>
-          <div class="panel">
+        <div class="ac" id={g.cuerda}>
+          <button type="button" aria-expanded="false" aria-controls={`p-${g.cuerda}`}><span>{tx.cuerdas[g.cuerda]}</span><span class="pm" aria-hidden="true"></span></button>
+          <div class="panel" id={`p-${g.cuerda}`}>
             <ul>
               {g.lista.map((a) => (
                 <li><a href={rutaArtista(a.id, lang)}>{a.data.nombre}{a.data.nota && <sup title={tx.notas[a.data.nota]}>{marca[a.data.nota]}</sup>}</a></li>
               ))}
             </ul>
           </div>
-        </details>
+        </div>
       ))}
     </div>
     <ul class="leyenda">
@@ -57,4 +57,11 @@ const usadas = (Object.keys(marca) as (keyof typeof marca)[]).filter((k) => arti
     </ul>
   </div>
   <div class="sec"></div>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('.ac > button').forEach((b) => b.addEventListener('click', () => {
+      const it = b.parentElement!, abrir = !it.classList.contains('open');
+      document.querySelectorAll('.ac.open').forEach((o) => { o.classList.remove('open'); o.firstElementChild!.setAttribute('aria-expanded', 'false'); });
+      if (abrir) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    }));
+  </script>
 </Base>
