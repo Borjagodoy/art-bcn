@@ -89,7 +89,7 @@ const anio = new Date().getFullYear();
       // Portada: color de fondo por sección, letras que suben y efectos ligados al scroll
       const tonos = document.querySelectorAll<HTMLElement>('[data-tono]');
       if (tonos.length && 'IntersectionObserver' in window) {
-        const it = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) document.body.dataset.tono = (e.target as HTMLElement).dataset.tono; }), { rootMargin: '-45% 0px -45% 0px' });
+        const it = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) document.body.dataset.tono = (e.target as HTMLElement).dataset.tono; }), { rootMargin: '-60% 0px -40% 0px' });
         tonos.forEach((t) => it.observe(t));
       }
       document.querySelectorAll<HTMLElement>('.letras').forEach((el) => {

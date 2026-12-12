@@ -34,7 +34,7 @@ const jsonld = [
     </h1>
   </section>
 
-  <section class="voces" data-tono="claro" aria-labelledby="h-voces">
+  <section class="voces" data-tono="oro" aria-labelledby="h-voces">
     <div class="wrap voces-hd">
       <h2 id="h-voces" class="rotulo">{tx.nuestrasVoces}</h2>
       <a class="enlace" href={ruta('artistas', lang)}>{tx.verTodos} →</a>
@@ -57,7 +57,7 @@ const jsonld = [
   </section>
 
   {destacada && (
-    <section class="wrap destacada" data-tono="oro" aria-labelledby="h-criticas">
+    <section class="wrap destacada" data-tono="claro" aria-labelledby="h-criticas">
       <h2 id="h-criticas" class="rotulo">{tx.dice}</h2>
       <Cita c={destacada} a={porId.get(destacada.data.artista.id)} lang={lang} />
       <p><a class="enlace" href={ruta('criticas', lang)}>{tx.leerMas} →</a></p>

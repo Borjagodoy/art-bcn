@@ -344,7 +344,7 @@ body[data-tono='oscuro'] .cuerda ul a:hover, body[data-tono='oscuro'] .cuerda ul
 .simbolo { transition: color .8s; }
 
 /* Portada ligada al scroll: el nombre se abre y el símbolo gira */
-.portada .marca { transform: translateX(calc(var(--p, 0) * -6%)); letter-spacing: calc(-0.06em + var(--p, 0) * .04em); }
+.portada .marca { transform: translateX(calc(var(--p, 0) * -6%)); }
 .fila-claim .simbolo { rotate: calc(var(--p, 0) * 180deg); }
 .fila-claim .claim { translate: 0 calc(var(--p, 0) * -2.5rem); }
 
@@ -398,3 +398,11 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 .ph .rl { font-size: .85rem; }
 .voces { padding-bottom: clamp(1rem, 3vw, 2rem); }
 .voces-hd { margin-bottom: 0; }
+
+/* Titulares de sección con peso (2026-12-12) */
+.rotulo { font: 400 clamp(2.2rem, 6.4vw, 5.6rem)/1 var(--display); color: var(--ink); letter-spacing: -0.05em; text-transform: none; grid-column: 1 / -1; margin: 0 0 clamp(1rem, 3vw, 2.5rem); }
+@media (min-width: 900px) {
+  .texto-sec > div, .destacada > :not(h2) { grid-column: 2; }
+}
+.voces-hd { align-items: flex-end; }
+.voces-hd .rotulo { margin: 0; }
