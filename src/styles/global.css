@@ -517,3 +517,11 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 /* Críticas: ópera y teatro más grandes, ópera en negrita */
 .produccion .lugar { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; }
 .produccion .lugar i { font-weight: 700; color: var(--ink); }
+/* Nosotros: sin título y escala tipográfica revisada */
+.nos { padding-top: clamp(3rem, 6vw, 5rem); }
+.nos .texto-largo p { font-size: 1.06rem; line-height: 1.8; max-width: 42rem; }
+.nos .texto-largo p:first-child { font: 400 clamp(1.2rem, 1.8vw, 1.5rem)/1.45 var(--display); letter-spacing: -0.02em; margin-bottom: 1.6rem; }
+.nos .firma { font-size: 1rem; }
+.familia.rotulo { max-width: none; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.texto-sec .grande { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.45; letter-spacing: -0.02em; max-width: 32ch; }
+.texto-sec p:not(.grande):not(.contacto) { font-size: 1.06rem; line-height: 1.8; }
