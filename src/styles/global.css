@@ -307,3 +307,8 @@ figure { margin: 0; }
 @media (min-width: 900px) { .descarga { text-align: right; } }
 .ficha-hd h1 { color: var(--ink); }
 .pg-hd h1 { color: var(--ink); }
+/* Portada 2026-12-12: nombre de la agencia + claim, ambos grandes */
+.portada h1 { max-width: none; margin: 0 0 clamp(2rem, 5vw, 3.5rem); color: var(--ink); }
+.portada .marca { display: block; font-size: clamp(3rem, 14vw, 11.5rem); letter-spacing: -0.06em; line-height: .9; margin-left: -.05em; white-space: nowrap; }
+.portada .claim { display: block; font-size: clamp(1.7rem, 5.2vw, 4.6rem); letter-spacing: -0.045em; line-height: 1.02; max-width: 16ch; margin-top: clamp(1.2rem, 3vw, 2.2rem); color: var(--ink); text-wrap: balance; }
+@media (max-width: 760px) { .portada { min-height: 0; padding-top: 5rem; } }

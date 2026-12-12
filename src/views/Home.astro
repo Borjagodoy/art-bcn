@@ -26,9 +26,7 @@ const jsonld = [
 ---
 <Base lang={lang} title={tx.meta.home} description={tx.meta.homeDesc} alt={ruta('inicio', otro)} activa="inicio" tema="light" jsonld={jsonld}>
   <section class="portada wrap" aria-labelledby="h-portada">
-    <p class="eyebrow">artists.bcn management · {CONTACTO.ciudad}, {lang === 'es' ? 'desde' : 'since'} {CONTACTO.fundacion}</p>
-    <h1 id="h-portada">{tx.claim}</h1>
-    <p class="sub">{tx.heroSub}</p>
+    <h1 id="h-portada"><span class="marca">artists.bcn</span><span class="claim">{tx.claim}</span></h1>
   </section>
 
   <section class="wrap indice" aria-labelledby="h-voces">
