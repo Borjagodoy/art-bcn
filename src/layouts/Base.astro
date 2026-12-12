@@ -47,7 +47,7 @@ const anio = new Date().getFullYear();
     <header class="hd" data-tema="dark">
       <div class="wrap">
         <a class="logo" href={ruta('inicio', lang)} aria-label={tx.logo}>
-          <Image src={logoBlanco} alt="" width={140} height={30} loading="eager" />
+          <Image src={logoBlanco} alt="" width={140} height={30} densities={[1, 2]} loading="eager" />
         </a>
         <nav class="nav" aria-label={tx.menu}>
           {nav.map((r) => (

@@ -644,3 +644,5 @@ html.intro .fila-claim .claim { animation-delay: 3s; }
 .texto-sec > div > p:last-child { margin-top: calc(clamp(1.5rem, 3vw, 2.5rem) + 21px); }
 /* Marco de las fotos del carrusel en el mismo amarillo que el fondo */
 .ph .fr, .ph:hover .fr, .ph:focus-visible .fr { border-color: #f4b41a; }
+/* Logo de la barra del menú todo en blanco (también "management") */
+.hd .logo img { filter: brightness(0) invert(1) !important; }
