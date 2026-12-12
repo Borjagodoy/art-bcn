@@ -471,4 +471,4 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 .voces .mq { padding-top: 6.5rem; padding-bottom: 5rem !important; }
 
 /* 2026-12-12: aire sobre los enlaces de cierre de sección */
-.destacada > p:last-child, .texto-sec > div > p:last-child { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.destacada > p:last-child, .texto-sec > div > p:last-child { margin-top: calc(clamp(1.5rem, 3vw, 2.5rem) + 5px); }
