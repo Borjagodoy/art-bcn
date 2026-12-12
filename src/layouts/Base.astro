@@ -18,7 +18,7 @@ interface Props {
   jsonld?: object[];
   type?: string;
 }
-const { lang, alt, activa, tema = 'light', soloClaro = false, ...seo } = Astro.props;
+const { lang, alt, activa, tema = 'dark', soloClaro = false, ...seo } = Astro.props;
 const tx = t[lang];
 const path = Astro.url.pathname;
 const otro: Lang = lang === 'es' ? 'en' : 'es';
@@ -31,7 +31,7 @@ const anio = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {soloClaro && <meta name="color-scheme" content="only light" />}
+    <meta name="color-scheme" content={soloClaro ? 'only light' : tema === 'dark' ? 'dark' : 'light'} />
     {soloClaro && <meta name="darkreader-lock" />}
     <meta name="theme-color" content={tema === 'dark' ? '#000000' : '#ffffff'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

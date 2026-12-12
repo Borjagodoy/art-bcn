@@ -541,7 +541,8 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 .familia.rotulo { font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.25; }
 @media (min-width: 900px) { .nos { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 /* Ficha: tema claro forzado (fondo blanco, texto negro) */
-html { background: #fff; color-scheme: light; }
+html[data-theme='light'] { background: #fff; color-scheme: light; }
+html[data-theme='dark'] { background: #000; color-scheme: dark; }
 .banner { background: #fff; }
 .yt img { filter: none; opacity: 1; }
 .ph .fr, .ph:hover .fr, .ph:focus-visible .fr { border: 1px solid #fff; }
