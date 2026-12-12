@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Cita from '../components/Cita.astro';
 import MarcaAnimada from '../components/MarcaAnimada.astro';
-import { getArtistas, getCriticas, porCuerda } from '../lib/datos';
+import { Image } from 'astro:assets';
+import { getArtistas, getCriticas, mezcla } from '../lib/datos';
 import { CONTACTO, mailto, ruta, rutaArtista, t, type Lang } from '../lib/i18n';
 import { SITE } from '../../astro.config.mjs';
 
@@ -11,11 +12,10 @@ const { lang } = Astro.props;
 const tx = t[lang];
 const artistas = await getArtistas();
 const criticas = await getCriticas();
-const grupos = porCuerda(artistas);
+const orden = mezcla(artistas);
 const destacada = criticas.find((c) => c.data.destacada_home);
 const porId = new Map(artistas.map((a) => [a.id, a]));
 const otro = lang === 'es' ? 'en' : 'es';
-const marca = { espana: '*', 'general-manager': '**', opera: '***' } as const;
 
 const jsonld = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: 'artists.bcn', url: new URL(ruta('inicio', lang), SITE).href, inLanguage: lang, publisher: { '@id': `${SITE}/#org` } },
@@ -34,18 +34,26 @@ const jsonld = [
     </h1>
   </section>
 
-  <section class="wrap indice" data-tono="oscuro" aria-labelledby="h-voces">
-    <h2 id="h-voces" class="rotulo">{tx.nuestrasVoces}</h2>
-    {grupos.map((g) => (
-      <div class="cuerda">
-        <h3 class="rv">{tx.cuerdasPlural[g.cuerda]}</h3>
-        <ul>
-          {g.lista.map((a) => (
-            <li class="rv"><a href={rutaArtista(a.id, lang)}>{a.data.nombre}{a.data.nota && <sup class="nota" title={tx.notas[a.data.nota]}>{marca[a.data.nota]}</sup>}</a></li>
-          ))}
-        </ul>
+  <section class="voces" data-tono="oscuro" aria-labelledby="h-voces">
+    <div class="wrap voces-hd">
+      <h2 id="h-voces" class="rotulo">{tx.nuestrasVoces}</h2>
+      <a class="enlace" href={ruta('artistas', lang)}>{tx.verTodos} →</a>
+    </div>
+    <div class="mq" aria-label={tx.artistasTitulo}>
+      <div class="mq-track">
+        {[0, 1].map((k) => (
+          <ul class="mq-set" aria-hidden={k ? 'true' : undefined}>
+            {orden.map((a) => (
+              <li><a class="ph" href={rutaArtista(a.id, lang)} tabindex={k ? -1 : undefined} draggable="false">
+                <span class="fr"><Image src={a.data.retrato} alt="" widths={[240, 360]} sizes="(max-width: 760px) 42vw, 15rem" loading="lazy" draggable="false" /></span>
+                <span class="nm">{a.data.nombre}</span>
+                <span class="rl">{(lang === 'en' && a.data.rol_en) || a.data.rol}</span>
+              </a></li>
+            ))}
+          </ul>
+        ))}
       </div>
-    ))}
+    </div>
   </section>
 
   <div class="cinta" data-tono="oscuro" aria-hidden="true">

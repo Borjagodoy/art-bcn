@@ -144,6 +144,30 @@ const anio = new Date().getFullYear();
         addEventListener('resize', pinta);
         pinta();
       }
+      // Carrusel de artistas: avanza solo, se para al pasar el ratón, se arrastra y hace bucle
+      const mq = document.querySelector<HTMLElement>('.mq');
+      if (mq && !quieto) {
+        const half = () => mq.scrollWidth / 2;
+        const norm = (v: number) => { const h = half(); while (v < h / 2) v += h; while (v >= h * 1.5) v -= h; return v; };
+        let x = (mq.scrollLeft = half()), parado = false, toque = 0, arr: { x: number; s: number } | null = null, movido = false, last = performance.now();
+        mq.addEventListener('mouseenter', () => (parado = true));
+        mq.addEventListener('mouseleave', () => (parado = false));
+        mq.addEventListener('focusin', () => (parado = true));
+        mq.addEventListener('focusout', () => (parado = false));
+        mq.addEventListener('touchstart', () => { toque = performance.now() + 2500; }, { passive: true });
+        mq.addEventListener('touchend', () => { toque = performance.now() + 2500; }, { passive: true });
+        mq.addEventListener('scroll', () => { if (arr || !(parado || toque > performance.now())) return; const n = norm(mq.scrollLeft); if (n !== mq.scrollLeft) mq.scrollLeft = n; x = n; }, { passive: true });
+        mq.addEventListener('mousedown', (e) => { arr = { x: e.clientX, s: mq.scrollLeft }; movido = false; mq.classList.add('dg'); });
+        addEventListener('mousemove', (e) => { if (!arr) return; const d = e.clientX - arr.x; if (Math.abs(d) > 5) movido = true; const raw = arr.s - d, n = norm(raw); arr.s += n - raw; mq.scrollLeft = x = n; });
+        addEventListener('mouseup', () => { arr = null; mq.classList.remove('dg'); });
+        mq.addEventListener('click', (e) => { if (movido) { e.preventDefault(); movido = false; } }, true);
+        const tick = (t: number) => {
+          const dt = Math.min(t - last, 50); last = t;
+          if (!parado && !arr && toque < t) { x += dt * 0.05; if (x >= half() * 1.5) x -= half(); mq.scrollLeft = x; }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
       document.addEventListener('click', (ev) => {
         const b = (ev.target as Element).closest<HTMLButtonElement>('button.yt[data-id]');
         if (!b) return;
