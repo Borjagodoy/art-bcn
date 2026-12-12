@@ -514,3 +514,6 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 @media (min-width: 900px) { .destacada.fija { grid-template-columns: 1fr; } .destacada.fija > .citas, .destacada.fija > p { grid-column: 1 / -1 !important; } }
 .destacada.fija .cita p { max-width: none; }
 .destacada.fija > .citas { max-width: 42rem; justify-self: start; }
+/* Críticas: ópera y teatro más grandes, ópera en negrita */
+.produccion .lugar { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; }
+.produccion .lugar i { font-weight: 700; color: var(--ink); }
