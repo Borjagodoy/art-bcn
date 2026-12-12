@@ -427,3 +427,9 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 
 /* Claim más ligero (12-12) */
 .portada .claim { font: 400 clamp(1.15rem, 2.2vw, 1.9rem)/1.3 var(--text); letter-spacing: -0.005em; max-width: 26ch; color: var(--ink); }
+
+/* Críticas más ligeras y créditos en dos líneas (12-12) */
+.cita footer .l1, .cita footer .l2 { display: block; }
+.destacada .cita p { font: 400 clamp(1.05rem, 1.45vw, 1.3rem)/1.55 var(--text); letter-spacing: 0; }
+.destacada .cita b { font-weight: 700; }
+.destacada .cita footer { font-size: .85rem; line-height: 1.55; }
