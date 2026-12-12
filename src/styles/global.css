@@ -525,3 +525,4 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 .familia.rotulo { max-width: none; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .texto-sec .grande { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.45; letter-spacing: -0.02em; max-width: 32ch; }
 .texto-sec p:not(.grande):not(.contacto) { font-size: 1.06rem; line-height: 1.8; }
+.collage img { filter: none; }
