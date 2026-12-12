@@ -508,3 +508,7 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 .ficha-cuerpo + .rep-videos + .destacada, .rep-videos + .destacada { border-top: 1px solid var(--hair); }
 .wrap > .destacada:last-of-type { border-bottom: 0; }
 .ver-cuerda { padding-bottom: clamp(3rem, 6vw, 5rem); }
+/* ficha: blanco y negro fijo, sin animación en críticas */
+.destacada.fija #h-criticas { color: #000; }
+.destacada.fija .cita, .destacada.fija .cita p, .destacada.fija .cita footer { color: #000; }
+.destacada.fija .cw { opacity: 1 !important; }

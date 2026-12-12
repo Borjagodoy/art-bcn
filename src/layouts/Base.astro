@@ -103,7 +103,7 @@ const anio = new Date().getFullYear();
         new IntersectionObserver(([e]) => voces.classList.toggle('vivo', e.isIntersecting), { rootMargin: '-25% 0px -25% 0px' }).observe(voces);
       }
       const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const cita = document.querySelector<HTMLElement>('.destacada .citas');
+      const cita = document.querySelector<HTMLElement>('.destacada:not(.fija) .citas');
       let palabrasCita: HTMLElement[] = [];
       if (cita && !quieto) {
         const walk = (n: Node) => {

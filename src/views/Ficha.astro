@@ -54,14 +54,6 @@ const jsonld = [
     <Image src={d.banner} alt={`${d.nombre}`} widths={[640, 960, 1440, 1600]} sizes="100vw" loading="eager" fetchpriority="high" style={`object-position:${d.foco_banner}`} />
   </div>
   <div class="wrap">
-    <nav class="migas" aria-label={lang === 'es' ? 'Migas de pan' : 'Breadcrumb'}>
-      <ol>
-        <li><a href={ruta('inicio', lang)}>{tx.nav.inicio}</a></li>
-        <li><a href={ruta('artistas', lang)}>{tx.artistasTitulo}</a></li>
-        <li><a href={rutaCuerda(d.cuerda, lang)}>{tx.cuerdasPlural[d.cuerda]}</a></li>
-        <li aria-current="page">{d.nombre}</li>
-      </ol>
-    </nav>
     <header class="ficha-hd">
       <div>
         <h1>{lineas.map((l, k) => <>{k > 0 && <br />}{l}</>)}</h1>
@@ -109,7 +101,7 @@ const jsonld = [
     )}
 
     {criticas.length > 0 && (
-      <section class="destacada" aria-labelledby="h-criticas">
+      <section class="destacada fija" aria-labelledby="h-criticas">
         <h2 id="h-criticas" class="rotulo">{tx.criticasDe}</h2>
         <div class="citas dos">{criticas.map((c) => <Cita c={c} a={a} lang={lang} enlace={false} />)}</div>
       </section>
