@@ -527,3 +527,14 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 .texto-sec p:not(.grande):not(.contacto) { font-size: 1.06rem; line-height: 1.8; }
 .collage img { filter: none; }
 .nos .texto-largo p:first-child { font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+/* Nosotros: foto de Concha a la derecha, en color y fija mientras dura el texto */
+.nos .foto-bn img { filter: none; }
+@media (min-width: 900px) {
+  .nos { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .nos .foto-bn { order: 2; position: sticky; top: calc(4.25rem + 2rem); margin: 0; }
+  .nos .texto-largo { order: 1; }
+}
+@media (min-width: 900px) {
+  .nos { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
+  .nos .foto-bn img { max-height: calc(100svh - 8.5rem); object-fit: cover; object-position: center top; }
+}
