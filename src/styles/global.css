@@ -460,3 +460,6 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 /* 2026-12-12: críticas de la portada siempre una debajo de otra, en la columna de texto */
 .destacada .citas.dos { grid-template-columns: 1fr; }
 @media (min-width: 900px) { .destacada > .citas, .destacada > p { grid-column: 2; } }
+
+/* 2026-12-12: aire a la derecha de Explora */
+@media (min-width: 760px) { .ft .wrap > div:nth-of-type(2) { margin-right: clamp(2rem, 8vw, 9rem); } }
