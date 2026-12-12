@@ -99,8 +99,13 @@ const anio = new Date().getFullYear();
         el.classList.add('rv');
         io?.observe(el);
       });
+      // El oro vive solo en la sección de artistas: aparece al asomar y se va antes de la crítica
+      const voces = document.querySelector<HTMLElement>('.voces');
+      if (voces && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => voces.classList.toggle('vivo', e.isIntersecting), { rootMargin: '-25% 0px -25% 0px' }).observe(voces);
+      }
       const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const cita = document.querySelector<HTMLElement>('.destacada .cita p');
+      const cita = document.querySelector<HTMLElement>('.destacada .citas');
       let palabrasCita: HTMLElement[] = [];
       if (cita && !quieto) {
         const walk = (n: Node) => {
@@ -113,7 +118,7 @@ const anio = new Date().getFullYear();
             n.parentNode!.replaceChild(frag, n);
           } else [...n.childNodes].forEach(walk);
         };
-        walk(cita);
+        cita.querySelectorAll('.cita p').forEach(walk);
         palabrasCita = [...cita.querySelectorAll<HTMLElement>('.cw')];
       }
       const portada = document.querySelector<HTMLElement>('.portada');
