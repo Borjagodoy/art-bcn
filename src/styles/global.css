@@ -466,3 +466,9 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 
 /* 2026-12-12: la sección de voces ocupa la pantalla y el carrusel queda centrado en el espacio libre */
 @media (min-width: 761px) { .voces { min-height: calc(100svh - 4.25rem); display: flex; flex-direction: column; } .voces .mq { margin-block: auto; width: 100%; padding-bottom: 2.5rem; } .voces > .voces-hd { width: 100%; box-sizing: border-box; } }
+
+/* 2026-12-12: aire sobre el carrusel para que la foto ampliada no pise el titular */
+.voces .mq { padding-top: 6.5rem; padding-bottom: 5rem !important; }
+
+/* 2026-12-12: aire sobre los enlaces de cierre de sección */
+.destacada > p:last-child, .texto-sec > div > p:last-child { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
