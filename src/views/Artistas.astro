@@ -63,5 +63,13 @@ const usadas = (Object.keys(marca) as (keyof typeof marca)[]).filter((k) => arti
       document.querySelectorAll('.ac.open').forEach((o) => { o.classList.remove('open'); o.firstElementChild!.setAttribute('aria-expanded', 'false'); });
       if (abrir) { it.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
     }));
+    // Abre la cuerda indicada en la URL (#soprano, #tenor…), p. ej. al venir desde una ficha
+    const abreHash = () => {
+      const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      const b = el?.classList.contains('ac') ? el.querySelector<HTMLButtonElement>(':scope > button') : null;
+      if (b && !el!.classList.contains('open')) b.click();
+    };
+    abreHash();
+    addEventListener('hashchange', abreHash);
   </script>
 </Base>

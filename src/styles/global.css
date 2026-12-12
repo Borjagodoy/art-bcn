@@ -492,3 +492,6 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 .ac .panel a:hover, .ac .panel a:focus-visible { text-decoration: underline; text-underline-offset: .3em; }
 .ac .panel sup { font-size: .55em; margin-left: .25em; line-height: 0; }
 .acc + .leyenda { margin-top: 2.5rem; }
+
+/* 2026-12-12: enlace a la cuerda en la ficha */
+.ver-cuerda { margin: clamp(2.5rem, 5vw, 4rem) 0 0; }
