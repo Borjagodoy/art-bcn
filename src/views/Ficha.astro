@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Cita from '../components/Cita.astro';
 import Video from '../components/Video.astro';
-import { bioDe, bioHtml, getArtistas, getCriticas, obraPartes, resumen, type Artista } from '../lib/datos';
+import { bioDe, bioHtml, getCriticas, obraPartes, resumen, type Artista } from '../lib/datos';
 import { mailto, ruta, rutaArtista, rutaCuerda, t, type Lang } from '../lib/i18n';
 import { SITE } from '../../astro.config.mjs';
 
@@ -13,11 +13,6 @@ const tx = t[lang];
 const d = a.data;
 const rol = (lang === 'en' && d.rol_en) || d.rol;
 const bio = await bioDe(a, lang);
-const todos = await getArtistas();
-const deCuerda = todos.filter((x) => x.data.cuerda === d.cuerda);
-const i = deCuerda.findIndex((x) => x.id === a.id);
-const prev = deCuerda[(i - 1 + deCuerda.length) % deCuerda.length];
-const next = deCuerda[(i + 1) % deCuerda.length];
 const nombreCuerda = tx.cuerdasPlural[d.cuerda].toLowerCase();
 const criticas = (await getCriticas()).filter((c) => c.data.artista.id === a.id);
 const lineas = d.lineas_nombre ?? [d.nombre];
@@ -114,21 +109,13 @@ const jsonld = [
     )}
 
     {criticas.length > 0 && (
-      <section class="bloque" aria-labelledby="h-criticas">
-        <h2 id="h-criticas">{tx.criticasDe}</h2>
-        <div class={`citas${criticas.length > 1 ? ' dos' : ''}`}>
-          {criticas.map((c) => <div class="rv"><Cita c={c} a={a} lang={lang} enlace={false} /></div>)}
-        </div>
+      <section class="destacada" aria-labelledby="h-criticas">
+        <h2 id="h-criticas" class="rotulo">{tx.criticasDe}</h2>
+        <div class="citas dos">{criticas.map((c) => <Cita c={c} a={a} lang={lang} enlace={false} />)}</div>
       </section>
     )}
 
     <p class="ver-cuerda"><a class="enlace" href={rutaCuerda(d.cuerda, lang)}>{lang === 'es' ? `Ver ${nombreCuerda} en Artistas` : `See ${nombreCuerda} in Artists`} →</a></p>
 
-    {deCuerda.length > 1 && (
-    <nav class="nav-art" aria-label={tx.artistasTitulo}>
-      <a href={rutaArtista(prev.id, lang)} rel="prev"><small>← {tx.anterior}</small><b>{prev.data.nombre}</b></a>
-      <a href={rutaArtista(next.id, lang)} rel="next"><small>{tx.siguiente} →</small><b>{next.data.nombre}</b></a>
-    </nav>
-    )}
   </div>
 </Base>
