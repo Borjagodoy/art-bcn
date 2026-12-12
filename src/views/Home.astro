@@ -26,6 +26,11 @@ const jsonld = [
 ];
 ---
 <Base lang={lang} title={tx.meta.home} description={tx.meta.homeDesc} alt={ruta('inicio', otro)} activa="inicio" jsonld={jsonld}>
+  <script is:inline slot="head">
+    // PRUEBA intro: solo la primera vez que se entra en la portada en cada visita, y sin "reducir movimiento"
+    try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && !sessionStorage.getItem('intro-vista')) { document.documentElement.classList.add('intro'); sessionStorage.setItem('intro-vista', '1'); } } catch (e) {}
+  </script>
+  <div class="intro-velo" aria-hidden="true"></div>
   <section class="portada wrap" data-tono="claro" aria-labelledby="h-portada">
     <h1 id="h-portada">
       <span class="sr">artists.bcn. </span>
@@ -33,6 +38,20 @@ const jsonld = [
       <span class="fila-claim"><span class="claim">{tx.claim}</span><MarcaAnimada /></span>
     </h1>
   </section>
+  <script is:inline>
+    (function () {
+      var h = document.documentElement;
+      if (!h.classList.contains('intro')) return;
+      var s = document.querySelector('.fila-claim .simbolo');
+      if (!s) { h.classList.add('intro-fin'); return; }
+      scrollTo(0, 0);
+      var r = s.getBoundingClientRect();
+      var k = Math.min(innerWidth, innerHeight) * 0.34 / r.width;
+      s.style.translate = (innerWidth / 2 - (r.left + r.width / 2)) + 'px ' + (innerHeight / 2 - (r.top + r.height / 2)) + 'px';
+      s.style.scale = k;
+      setTimeout(function () { h.classList.add('intro-fin'); s.style.translate = ''; s.style.scale = ''; }, 2000);
+    })();
+  </script>
 
   <section class="voces" data-tono="claro" aria-labelledby="h-voces">
     <div class="wrap voces-hd">
