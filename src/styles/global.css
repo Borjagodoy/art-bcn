@@ -513,3 +513,4 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 /* ficha: críticas a todo el ancho, alineadas a la izquierda */
 @media (min-width: 900px) { .destacada.fija { grid-template-columns: 1fr; } .destacada.fija > .citas, .destacada.fija > p { grid-column: 1 / -1 !important; } }
 .destacada.fija .cita p { max-width: none; }
+.destacada.fija > .citas { max-width: 42rem; justify-self: start; }
