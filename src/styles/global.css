@@ -312,3 +312,23 @@ figure { margin: 0; }
 .portada .marca { display: block; font-size: clamp(3rem, 14vw, 11.5rem); letter-spacing: -0.06em; line-height: .9; margin-left: -.05em; white-space: nowrap; }
 .portada .claim { display: block; font-size: clamp(1.7rem, 5.2vw, 4.6rem); letter-spacing: -0.045em; line-height: 1.02; max-width: 16ch; margin-top: clamp(1.2rem, 3vw, 2.2rem); color: var(--ink); text-wrap: balance; }
 @media (max-width: 760px) { .portada { min-height: 0; padding-top: 5rem; } }
+
+/* Entrada animada de la portada (2026-12-12): el símbolo se ensambla y el nombre sube letra a letra */
+.portada .marca { overflow: hidden; padding-bottom: .06em; }
+.portada .marca .l { display: inline-block; }
+.fila-claim { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-top: clamp(1.2rem, 3vw, 2.2rem); }
+.fila-claim .claim { margin-top: 0 !important; }
+.simbolo { flex: none; width: clamp(5.5rem, 22vw, 19rem); height: auto; color: var(--ink); overflow: visible; }
+.simbolo path { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform .6s var(--ease); }
+.simbolo:hover path { transform: translate(var(--hx), var(--hy)); }
+@media (max-width: 600px) { .fila-claim { flex-direction: column-reverse; align-items: flex-start; } .simbolo { width: 5.5rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .portada .marca .l { animation: sube .9s var(--ease) both; animation-delay: calc(.55s + var(--i) * 45ms); }
+  .simbolo g { transform-origin: 60px 60px; animation: gira 2s var(--ease) both; }
+  .simbolo path { animation: junta 1.3s var(--ease) both; animation-delay: calc(var(--i) * 55ms); }
+  .fila-claim .claim { animation: aparece 1s var(--ease) both; animation-delay: 1.15s; }
+}
+@keyframes sube { from { transform: translateY(105%); } }
+@keyframes junta { from { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(.4); } }
+@keyframes gira { from { transform: rotate(-90deg); } }
+@keyframes aparece { from { opacity: 0; transform: translateY(1.2rem); } }
