@@ -332,3 +332,37 @@ figure { margin: 0; }
 @keyframes junta { from { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(.4); } }
 @keyframes gira { from { transform: rotate(-90deg); } }
 @keyframes aparece { from { opacity: 0; transform: translateY(1.2rem); } }
+
+/* Dinamismo al hacer scroll (2026-12-12) */
+body { transition: background-color .8s var(--ease), color .8s var(--ease); }
+.hd, .indice, .destacada, .texto-sec, .portada, .cuerda, .ft, .cinta { transition: background-color .8s var(--ease), color .8s var(--ease), border-color .8s var(--ease); }
+body[data-tono='oscuro'] { --bg: #000; --ink: #fff; --mut: #9a9a9a; --hair: #2a2a2a; }
+body[data-tono='oro'] { --bg: #f4b41a; --ink: #000; --mut: #4a3606; --hair: rgba(0,0,0,.22); }
+.logo img { transition: filter .8s; }
+body[data-tono='oscuro'] .logo img { filter: invert(1); }
+body[data-tono='oscuro'] .cuerda ul a:hover, body[data-tono='oscuro'] .cuerda ul a:focus-visible { color: #f4b41a; }
+.simbolo { transition: color .8s; }
+
+/* Portada ligada al scroll: el nombre se abre y el símbolo gira */
+.portada .marca { transform: translateX(calc(var(--p, 0) * -6%)); letter-spacing: calc(-0.06em + var(--p, 0) * .04em); }
+.fila-claim .simbolo { rotate: calc(var(--p, 0) * 180deg); }
+.fila-claim .claim { translate: 0 calc(var(--p, 0) * -2.5rem); }
+
+/* Cinta de géneros que se desplaza con el scroll */
+.cinta { overflow: hidden; padding-block: clamp(2rem, 5vw, 4rem); border-block: 1px solid var(--hair); }
+.cinta-l { white-space: nowrap; margin: 0; font: 400 clamp(2.6rem, 9vw, 8rem)/1.05 var(--display); letter-spacing: -0.05em; will-change: transform; }
+.cinta-l span { margin-right: .5em; }
+.cinta-l span::after { content: '·'; margin-left: .5em; color: #f4b41a; }
+.cinta-l .hueca { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+
+/* Palabras que suben al entrar en pantalla */
+.letras .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.letras .w > span { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .letras.rv { opacity: 1; transform: none; }
+  .js .letras .w > span { transform: translateY(110%); transition: transform .9s var(--ease); transition-delay: calc(var(--i) * 60ms); }
+  .js .letras.in .w > span { transform: none; }
+  .js .cuerda li.rv { transform: translateY(14px); }
+  .destacada .cita .cw { transition: opacity .35s; }
+  .destacada .cita.dim .cw:not(.on) { opacity: .18; }
+}

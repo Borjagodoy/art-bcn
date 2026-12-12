@@ -26,7 +26,7 @@ const jsonld = [
 ];
 ---
 <Base lang={lang} title={tx.meta.home} description={tx.meta.homeDesc} alt={ruta('inicio', otro)} activa="inicio" tema="light" jsonld={jsonld}>
-  <section class="portada wrap" aria-labelledby="h-portada">
+  <section class="portada wrap" data-tono="claro" aria-labelledby="h-portada">
     <h1 id="h-portada">
       <span class="sr">artists.bcn. </span>
       <span class="marca" aria-hidden="true">{[...'artists.bcn'].map((c, i) => <span class="l" style={`--i:${i}`}>{c}</span>)}</span>
@@ -34,32 +34,38 @@ const jsonld = [
     </h1>
   </section>
 
-  <section class="wrap indice" aria-labelledby="h-voces">
+  <section class="wrap indice" data-tono="oscuro" aria-labelledby="h-voces">
     <h2 id="h-voces" class="rotulo">{tx.nuestrasVoces}</h2>
     {grupos.map((g) => (
       <div class="cuerda">
-        <h3>{tx.cuerdasPlural[g.cuerda]}</h3>
+        <h3 class="rv">{tx.cuerdasPlural[g.cuerda]}</h3>
         <ul>
           {g.lista.map((a) => (
-            <li><a href={rutaArtista(a.id, lang)}>{a.data.nombre}{a.data.nota && <sup class="nota" title={tx.notas[a.data.nota]}>{marca[a.data.nota]}</sup>}</a></li>
+            <li class="rv"><a href={rutaArtista(a.id, lang)}>{a.data.nombre}{a.data.nota && <sup class="nota" title={tx.notas[a.data.nota]}>{marca[a.data.nota]}</sup>}</a></li>
           ))}
         </ul>
       </div>
     ))}
   </section>
 
+  <div class="cinta" data-tono="oscuro" aria-hidden="true">
+    {[0, 1].map((k) => (
+      <p class={`cinta-l c${k}`}>{[...Array(3)].flatMap(() => (lang === 'es' ? ['Ópera', 'Zarzuela', 'Oratorio', 'Sinfónico', 'Lied', 'Dirección'] : ['Opera', 'Zarzuela', 'Oratorio', 'Symphonic', 'Lied', 'Conducting'])).map((g, j) => <span class={j % 2 ? 'hueca' : ''}>{g}</span>)}</p>
+    ))}
+  </div>
+
   {destacada && (
-    <section class="wrap destacada" aria-labelledby="h-criticas">
+    <section class="wrap destacada" data-tono="oro" aria-labelledby="h-criticas">
       <h2 id="h-criticas" class="rotulo">{tx.dice}</h2>
       <Cita c={destacada} a={porId.get(destacada.data.artista.id)} lang={lang} />
       <p><a class="enlace" href={ruta('criticas', lang)}>{tx.leerMas} →</a></p>
     </section>
   )}
 
-  <section class="wrap texto-sec" aria-labelledby="h-nosotros">
+  <section class="wrap texto-sec" data-tono="claro" aria-labelledby="h-nosotros">
     <h2 id="h-nosotros" class="rotulo">{tx.nav.nosotros}</h2>
     <div>
-      <p class="grande">{tx.nosotrosTitulo}.</p>
+      <p class="grande letras">{tx.nosotrosTitulo}.</p>
       <p>{lang === 'es'
         ? `artists.bcn nace en Barcelona en ${CONTACTO.fundacion} de la mano de ${CONTACTO.fundadora}. Acompañamos a cada artista de cerca, con honestidad y con la convicción de que una carrera se construye en equipo.`
         : `artists.bcn was founded in Barcelona in ${CONTACTO.fundacion} by ${CONTACTO.fundadora}. We work closely with every artist, honestly, convinced that a career is built as a team.`}</p>
@@ -67,10 +73,10 @@ const jsonld = [
     </div>
   </section>
 
-  <section class="wrap texto-sec" aria-labelledby="h-cta">
+  <section class="wrap texto-sec" data-tono="oscuro" aria-labelledby="h-cta">
     <h2 id="h-cta" class="rotulo">{tx.programandoCorto}</h2>
     <div>
-      <p class="grande">{tx.programando}</p>
+      <p class="grande letras">{tx.programando}</p>
       <p>{tx.programandoTexto}</p>
       <p class="contacto"><a href={mailto(tx.programando)}>{CONTACTO.email}</a><br /><a href={`tel:${CONTACTO.telefonoHref}`}>{CONTACTO.telefono}</a></p>
     </div>
