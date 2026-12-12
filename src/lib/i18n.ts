@@ -1,7 +1,7 @@
 export type Lang = 'es' | 'en';
 
 export const CONTACTO = {
-  email: 'concha@artistsbcn.com',
+  email: 'hola@artistsbcn.com',
   emailGeneral: 'hola@artistsbcn.com',
   telefono: '+34 636 903 506',
   telefonoHref: '+34636903506',

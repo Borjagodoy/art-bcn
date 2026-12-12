@@ -445,3 +445,14 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 
 /* 2026-12-12: créditos de crítica en una línea */
 @media (min-width: 1200px) { .destacada .cita footer { font-size: .8rem; white-space: nowrap; } }
+
+/* 2026-12-12: pie con dos columnas, Contacto a la izquierda y Explora a la derecha */
+.ft .wrap, .ft .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
+.ft .legal { flex-basis: 100%; }
+
+/* 2026-12-12: titulares de Crítica y Nosotros en oro */
+#h-criticas, #h-nosotros { color: #f4b41a; }
+
+/* 2026-12-12: carrusel centrado en la columna de contenido, con fundido en los bordes */
+.voces .mq { max-width: calc(var(--wrap) - 2 * var(--gut)); margin-inline: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+@media (max-width: 760px) { .voces .mq { max-width: none; -webkit-mask-image: none; mask-image: none; } }

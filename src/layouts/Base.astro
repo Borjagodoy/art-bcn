@@ -60,14 +60,10 @@ const anio = new Date().getFullYear();
     <footer class="ft">
       <div class="wrap">
         <div>
-          <b>artists.bcn</b>
-          <p>{tx.sector}. {CONTACTO.ciudad}, {lang === 'es' ? 'desde' : 'since'} {CONTACTO.fundacion}.</p>
-          <a class="enlace" href={mailto(tx.programando)}>{tx.solicitar} →</a>
-        </div>
-        <div>
           <b>{lang === 'es' ? 'Contacto' : 'Contact'}</b>
           <ul>
             <li>{CONTACTO.fundadora}</li>
+            <li>{CONTACTO.ciudad}</li>
             <li><a href={`mailto:${CONTACTO.email}`}>{CONTACTO.email}</a></li>
             <li><a href={`tel:${CONTACTO.telefonoHref}`}>{CONTACTO.telefono}</a></li>
           </ul>
