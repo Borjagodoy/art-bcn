@@ -72,17 +72,25 @@ const jsonld = [
         <h1>{lineas.map((l, k) => <>{k > 0 && <br />}{l}</>)}</h1>
         <p class="rol">{rol}{d.nota && <> · {tx.notas[d.nota]}</>}</p>
       </div>
-      {cvPrincipal && <p class="descarga"><a class="enlace" href={cvPrincipal} download>{tx.cv} <small>PDF</small> ↓</a></p>}
     </header>
 
     <div class="ficha-cuerpo">
       <section class="bio" aria-labelledby="h-bio">
         <h2 id="h-bio" class="sr">{tx.bio}</h2>
         {bio.trim() ? <Fragment set:html={bioHtml(bio, d.nombre)} /> : <p>{tx.proximamente}</p>}
+        {(cvPrincipal || web) && (
+          <p class="descarga">
+            {cvPrincipal && <a class="enlace" href={cvPrincipal} download>{tx.cv} ↓</a>}
+            {web && <a class="enlace" href={web} rel="noopener" target="_blank">{tx.web} ↗</a>}
+          </p>
+        )}
       </section>
-      <aside class="lado">
+    </div>
+
+    {(d.repertorio.length > 0 || d.videos.length > 0) && (
+      <div class={`rep-videos${d.repertorio.length > 0 && d.videos.length > 0 ? ' dos' : ''}`}>
         {d.repertorio.length > 0 && (
-          <section aria-labelledby="h-rep">
+          <section class="lado" aria-labelledby="h-rep">
             <h2 id="h-rep">{tx.repertorio}</h2>
             {d.repertorio.map((r) => (
               <div class="rep">
@@ -94,17 +102,15 @@ const jsonld = [
             ))}
           </section>
         )}
-        {web && <p class="web"><a class="btn o sm" href={web} rel="noopener" target="_blank">{tx.web} ↗</a></p>}
-      </aside>
-    </div>
-
-    {d.videos.length > 0 && (
-      <section class="bloque" aria-labelledby="h-videos">
-        <h2 id="h-videos">{tx.videos}</h2>
-        <div class={`videos n${Math.min(d.videos.length, 2)}`}>
-          {d.videos.map((v, k) => <Video url={v} titulo={`${tx.verVideo}: ${d.nombre}${d.videos.length > 1 ? ` (${k + 1})` : ''}`} />)}
-        </div>
-      </section>
+        {d.videos.length > 0 && (
+          <section class="vids" aria-labelledby="h-videos">
+            <h2 id="h-videos">{tx.videos}</h2>
+            <div class="videos">
+              {d.videos.map((v, k) => <Video url={v} titulo={`${tx.verVideo}: ${d.nombre}${d.videos.length > 1 ? ` (${k + 1})` : ''}`} />)}
+            </div>
+          </section>
+        )}
+      </div>
     )}
 
     {criticas.length > 0 && (
