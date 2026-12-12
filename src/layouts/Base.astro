@@ -101,7 +101,9 @@ const anio = new Date().getFullYear();
       });
       // El oro vive solo en la sección de artistas: aparece al asomar y se va antes de la crítica
       const voces = document.querySelector<HTMLElement>('.voces');
-      if (voces && 'IntersectionObserver' in window) {
+      const quietoV = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (voces && !quietoV) voces.classList.add('oro-js');
+      else if (voces && 'IntersectionObserver' in window) {
         new IntersectionObserver(([e]) => voces.classList.toggle('vivo', e.isIntersecting), { rootMargin: '-25% 0px -25% 0px' }).observe(voces);
       }
       const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -123,7 +125,7 @@ const anio = new Date().getFullYear();
       }
       const portada = document.querySelector<HTMLElement>('.portada');
       const cintas = document.querySelectorAll<HTMLElement>('.cinta-l');
-      if (!quieto && (portada || cintas.length || palabrasCita.length)) {
+      if (!quieto && (portada || voces || cintas.length || palabrasCita.length)) {
         let pend = false;
         const pinta = () => {
           pend = false;
@@ -131,6 +133,15 @@ const anio = new Date().getFullYear();
           if (portada) {
             const p = Math.min(1, Math.max(0, scrollY / (portada.offsetHeight || vh)));
             portada.style.setProperty('--p', p.toFixed(3));
+          }
+          if (voces) {
+            // Fundido a oro ligado al scroll: entra al asomar la sección y sale antes de la crítica
+            const r = voces.getBoundingClientRect();
+            const ent = (vh * 0.85 - r.top) / (vh * 0.45);
+            const sal = (r.bottom - vh * 0.3) / (vh * 0.3);
+            const k = Math.min(1, Math.max(0, Math.min(ent, sal)));
+            voces.style.setProperty('--k', k.toFixed(3));
+            voces.classList.toggle('vivo', k > 0.5);
           }
           cintas.forEach((c, k) => {
             const r = c.getBoundingClientRect();
