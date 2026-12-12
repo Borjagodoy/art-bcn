@@ -318,10 +318,10 @@ figure { margin: 0; }
 .portada .marca .l { display: inline-block; }
 .fila-claim { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; margin-top: clamp(1.2rem, 3vw, 2.2rem); }
 .fila-claim .claim { margin-top: 0 !important; }
-.simbolo { flex: none; width: clamp(5.5rem, 22vw, 19rem); height: auto; color: var(--ink); overflow: visible; }
+.simbolo { flex: none; width: clamp(3.5rem, 9vw, 8rem); height: auto; color: var(--ink); overflow: visible; }
 .simbolo path { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform .6s var(--ease); }
 .simbolo:hover path { transform: translate(var(--hx), var(--hy)); }
-@media (max-width: 600px) { .fila-claim { flex-direction: column-reverse; align-items: flex-start; } .simbolo { width: 5.5rem; } }
+@media (max-width: 600px) { .fila-claim { flex-direction: column-reverse; align-items: flex-start; } .simbolo { width: 3.5rem; } }
 @media (prefers-reduced-motion: no-preference) {
   .portada .marca .l { animation: sube .9s var(--ease) both; animation-delay: calc(.55s + var(--i) * 45ms); }
   .simbolo g { transform-origin: 60px 60px; animation: gira 2s var(--ease) both; }
