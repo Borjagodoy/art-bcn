@@ -463,3 +463,6 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 
 /* 2026-12-12: aire a la derecha de Explora */
 @media (min-width: 760px) { .ft .wrap > div:nth-of-type(2) { margin-right: clamp(2rem, 8vw, 9rem); } }
+
+/* 2026-12-12: la sección de voces ocupa la pantalla y el carrusel queda centrado en el espacio libre */
+@media (min-width: 761px) { .voces { min-height: calc(100svh - 4.25rem); display: flex; flex-direction: column; } .voces .mq { margin-block: auto; width: 100%; padding-bottom: 2.5rem; } .voces > .voces-hd { width: 100%; box-sizing: border-box; } }
