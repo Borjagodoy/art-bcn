@@ -31,7 +31,6 @@ const jsonld = [
 <Base lang={lang} title={tx.meta.criticas} description={tx.meta.criticasDesc} alt={ruta('criticas', otro)} activa="criticas" jsonld={jsonld}>
   <header class="wrap pg-hd">
     <h1>{tx.criticasTitulo}</h1>
-    <p>{tx.criticasIntro}</p>
   </header>
   <div class="wrap">
     {[...grupos.values()].map((lista) => {
