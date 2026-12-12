@@ -456,3 +456,7 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 /* 2026-12-12: carrusel centrado en la columna de contenido, con fundido en los bordes */
 .voces .mq { max-width: calc(var(--wrap) - 2 * var(--gut)); margin-inline: auto; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 @media (max-width: 760px) { .voces .mq { max-width: none; -webkit-mask-image: none; mask-image: none; } }
+
+/* 2026-12-12: críticas de la portada siempre una debajo de otra, en la columna de texto */
+.destacada .citas.dos { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .destacada > .citas, .destacada > p { grid-column: 2; } }
