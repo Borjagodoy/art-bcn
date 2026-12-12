@@ -56,7 +56,7 @@ const jsonld = [
   <section class="voces" data-tono="claro" aria-labelledby="h-voces">
     <div class="wrap voces-hd">
       <h2 id="h-voces" class="rotulo">{tx.nuestrasVoces}</h2>
-      <a class="enlace" href={ruta('artistas', lang)}>{tx.verTodos} →</a>
+      <a class="enlace solo-escritorio" href={ruta('artistas', lang)}>{tx.verTodos} →</a>
     </div>
     <div class="mq" aria-label={tx.artistasTitulo}>
       <div class="mq-track">
@@ -73,6 +73,7 @@ const jsonld = [
         ))}
       </div>
     </div>
+    <p class="wrap voces-pie solo-movil"><a class="enlace" href={ruta('artistas', lang)}>{tx.verTodos} →</a></p>
   </section>
 
   {destacadas.length > 0 && (

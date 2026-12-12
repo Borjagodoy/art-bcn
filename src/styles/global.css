@@ -625,3 +625,18 @@ html.intro .fila-claim .claim { animation-delay: 3s; }
 /* Carrusel: al ampliar un retrato, el nombre y la cuerda van sobre una caja amarilla que tapa los nombres vecinos */
 .mq-set li:hover .ph, .mq-set li:focus-within .ph { background: #f4b41a; padding-bottom: .55rem; box-shadow: 0 0 0 1px #f4b41a; }
 .mq-set li:hover .ph .nm, .mq-set li:hover .ph .rl, .mq-set li:focus-within .ph .nm, .mq-set li:focus-within .ph .rl { color: #000; padding-inline: .5rem; }
+/* Solo móvil (portada) */
+.voces-pie { margin: 0; }
+@media (min-width: 761px) { .solo-movil { display: none !important; } }
+@media (max-width: 760px) {
+  .solo-escritorio { display: none !important; }
+  .voces-pie { padding-top: .5rem; padding-bottom: 1rem; }
+}
+@media (max-width: 600px) {
+  /* El símbolo va debajo de la frase y centrado */
+  .fila-claim { flex-direction: column; align-items: flex-start; gap: 2.5rem; }
+  .fila-claim .simbolo { align-self: center; width: 5rem; }
+}
+@media (max-width: 760px) {
+  .voces .mq { padding-top: 3.5rem; padding-bottom: 2rem !important; }
+}
