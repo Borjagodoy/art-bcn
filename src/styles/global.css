@@ -538,3 +538,5 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
   .nos { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); }
   .nos .foto-bn img { max-height: calc(100svh - 8.5rem); object-fit: cover; object-position: center top; }
 }
+.familia.rotulo { font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.25; }
+@media (min-width: 900px) { .nos { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
