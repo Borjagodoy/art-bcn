@@ -640,3 +640,5 @@ html.intro .fila-claim .claim { animation-delay: 3s; }
 @media (max-width: 760px) {
   .voces .mq { padding-top: 3.5rem; padding-bottom: 2rem !important; }
 }
+/* Home: misma distancia texto–enlace en Nosotros que en Críticas */
+.texto-sec > div > p:last-child { margin-top: calc(clamp(1.5rem, 3vw, 2.5rem) + 21px); }
