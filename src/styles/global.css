@@ -547,3 +547,5 @@ html { background: #fff; color-scheme: light; }
 .ph .fr, .ph:hover .fr, .ph:focus-visible .fr { border: 1px solid #fff; }
 /* Ficha: banner como en la web antigua, enmarcado en blanco bajo la cabecera */
 .banner{background:#fff;width:100%;max-width:1920px;margin:1.5rem auto 0}
+/* La web es siempre clara: que el navegador o extensiones de modo oscuro no la oscurezcan */
+:root,html{color-scheme:only light}
