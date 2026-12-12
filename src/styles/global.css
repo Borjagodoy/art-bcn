@@ -433,3 +433,8 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 .destacada .cita p { font: 400 clamp(1.05rem, 1.45vw, 1.3rem)/1.55 var(--text); letter-spacing: 0; }
 .destacada .cita b { font-weight: 700; }
 .destacada .cita footer { font-size: .85rem; line-height: 1.55; }
+
+/* 2026-12-12: marca algo mayor, claim en una línea */
+.portada .marca { font-size: clamp(2.9rem, 12.6vw, 10.4rem); }
+.portada .claim { max-width: none; white-space: nowrap; }
+@media (max-width: 600px) { .portada .claim { white-space: normal; } }
