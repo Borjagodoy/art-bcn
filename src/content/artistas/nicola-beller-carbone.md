@@ -1,6 +1,6 @@
 ---
 nombre: "Nicola Beller Carbone"
-lineas_nombre: ["Nicola", "Beller", "Carbone"]
+lineas_nombre: ["Nicola Beller", "Carbone"]
 cuerda: "soprano"
 rol: "Soprano / Dirección de escena"
 rol_en: "Soprano / Stage director"

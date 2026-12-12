@@ -14,7 +14,11 @@ const d = a.data;
 const rol = (lang === 'en' && d.rol_en) || d.rol;
 const bio = await bioDe(a, lang);
 const nombreCuerda = tx.cuerdasPlural[d.cuerda].toLowerCase();
-const criticas = (await getCriticas()).filter((c) => c.data.artista.id === a.id);
+// Solo las dos críticas más recientes por fecha
+const criticas = (await getCriticas())
+  .filter((c) => c.data.artista.id === a.id)
+  .sort((x, y) => +y.data.fecha - +x.data.fecha)
+  .slice(0, 2);
 const lineas = d.lineas_nombre ?? [d.nombre];
 const web = (lang === 'en' && d.web_en) || d.web;
 const otro = lang === 'es' ? 'en' : 'es';
@@ -56,8 +60,8 @@ const jsonld = [
   <div class="wrap">
     <header class="ficha-hd">
       <div>
-        <h1>{lineas.map((l, k) => <>{k > 0 && <br />}{l}</>)}</h1>
-        <p class="rol">{rol}{d.nota && <> · {tx.notas[d.nota]}</>}</p>
+        <h1>{lineas.map((l, k) => <>{k > 0 && <br />}<span class="linea">{l}</span></>)}</h1>
+        <p class="rol">{rol}</p>
       </div>
     </header>
 
@@ -65,13 +69,13 @@ const jsonld = [
       <section class="bio" aria-labelledby="h-bio">
         <h2 id="h-bio" class="sr">{tx.bio}</h2>
         {bio.trim() ? <Fragment set:html={bioHtml(bio, d.nombre)} /> : <p>{tx.proximamente}</p>}
-        {(cvPrincipal || web) && (
-          <p class="descarga">
-            {cvPrincipal && <a class="enlace" href={cvPrincipal} download>{tx.cv} ↓</a>}
-            {web && <a class="enlace" href={web} rel="noopener" target="_blank">{tx.web} ↗</a>}
-          </p>
-        )}
       </section>
+      {(cvPrincipal || web) && (
+        <p class="descarga">
+          {cvPrincipal && <a class="enlace" href={cvPrincipal} download>{tx.cv} ↓</a>}
+          {web && <a class="enlace" href={web} rel="noopener" target="_blank">{tx.web} ↗</a>}
+        </p>
+      )}
     </div>
 
     {(d.repertorio.length > 0 || d.videos.length > 0) && (
@@ -83,7 +87,7 @@ const jsonld = [
               <div class="rep">
                 {d.repertorio.length > 1 && <h3>{(lang === 'en' && r.tipo_en) || r.tipo}</h3>}
                 <ul>
-                  {r.obras.map((o) => { const p = obraPartes(o); return <li><i>{p.titulo}</i>{p.extra && <span>{p.extra}</span>}</li>; })}
+                  {r.obras.map((o) => { const p = obraPartes(o); return p.tipo === 'autor' ? <li class="seguido"><i>{p.titulo}</i>{p.extra && <>, {p.extra}</>}</li> : <li><i>{p.titulo}</i>{p.extra && <span>{p.extra}</span>}</li>; })}
                 </ul>
               </div>
             ))}
@@ -100,14 +104,39 @@ const jsonld = [
       </div>
     )}
 
-    {criticas.length > 0 && (
-      <section class="destacada fija" aria-labelledby="h-criticas">
-        <h2 id="h-criticas" class="rotulo">{tx.criticasDe}</h2>
-        <div class="citas dos">{criticas.map((c) => <Cita c={c} a={a} lang={lang} enlace={false} />)}</div>
-      </section>
-    )}
-
-    <p class="ver-cuerda"><a class="enlace" href={rutaCuerda(d.cuerda, lang)}>{lang === 'es' ? `Ver ${nombreCuerda} en Artistas` : `See ${nombreCuerda} in Artists`} →</a></p>
-
   </div>
+
+  {(criticas.length > 0 || d.cuerda !== 'direccion') && (
+  <div class="banda-negra" data-tema="dark">
+    <div class="wrap">
+      {criticas.length > 0 && (
+        <section class="destacada fija" aria-labelledby="h-criticas">
+          <h2 id="h-criticas" class="rotulo">{tx.criticasDe}</h2>
+          <div class="citas dos">{criticas.map((c) => <Cita c={c} a={a} lang={lang} enlace={false} />)}</div>
+        </section>
+      )}
+      {d.cuerda !== 'direccion' && <p class="ver-cuerda"><a class="enlace" href={rutaCuerda(d.cuerda, lang)}>{lang === 'es' ? `Ver más ${nombreCuerda}` : `See more ${nombreCuerda}`} →</a></p>}
+    </div>
+  </div>
+  )}
+  <script>
+    // Iguala el alto del vídeo al de la lista de repertorio en escritorio
+    const rv = document.querySelector<HTMLElement>('.rep-videos.dos');
+    if (rv) {
+      const lado = rv.querySelector<HTMLElement>('.lado')!;
+      const caja = rv.querySelector<HTMLElement>('.vids .videos')!;
+      const yts = [...caja.querySelectorAll<HTMLElement>('.yt')];
+      const ajusta = () => {
+        if (!yts.length || innerWidth < 900) { yts.forEach((y) => { y.style.height = ''; y.style.aspectRatio = ''; }); return; }
+        const gap = parseFloat(getComputedStyle(caja).rowGap) || 0;
+        const libre = lado.getBoundingClientRect().bottom - caja.getBoundingClientRect().top - gap * (yts.length - 1);
+        const w = yts[0].offsetWidth;
+        const h = Math.max(w / 2.2, Math.min(w * 0.75, libre / yts.length));
+        yts.forEach((y) => { y.style.aspectRatio = 'auto'; y.style.height = `${Math.round(h)}px`; });
+      };
+      const ro = new ResizeObserver(ajusta);
+      ro.observe(lado); ro.observe(caja);
+      ajusta();
+    }
+  </script>
 </Base>

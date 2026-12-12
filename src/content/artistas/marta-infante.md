@@ -32,7 +32,7 @@ Marta Infante ha construido una carrera internacional especialmente vinculada a 
 
 Ha trabajado con directores como Giovanni Antonini, Ottavio Dantone, Rinaldo Alessandrini, Vaclav Luks, Federico Maria Sardelli, Enrico Onofri y Richard Egarr, además de colaborar con orquestas como la Nacional de España, la Sinfónica de Barcelona, la ORTVE, la Orquesta de la Comunidad de Madrid, la Sinfónica de Bilbao, la Sinfónica del Principado de Asturias, de Navarra y la Orquesta Gulbenkian de Lisboa.
 
-En el ámbito operístico ha participado en producciones como *Elektra*, *Die Zauberflöte*, *L'enigma di Lea* de Benet Casablancas, *La gata perduda* de Arnau Tordera y Suor Angelica de Puccini, con actuaciones en el Gran Teatre del Liceu, Teatro Real, Teatro Arriaga de Bilbao y diversos escenarios europeos. Recientemente participó en el estreno europeo de *Antony & Cleopatra* de John Adams en el Liceu.
+En el ámbito operístico ha participado en producciones como *Elektra*, *Die Zauberflöte*, *L'enigma di Lea* de Benet Casablancas, *La gata perduda* de Arnau Tordera y *Suor Angelica* de Puccini, con actuaciones en el Gran Teatre del Liceu, Teatro Real, Teatro Arriaga de Bilbao y diversos escenarios europeos. Recientemente participó en el estreno europeo de *Antony & Cleopatra* de John Adams en el Liceu.
 
 Su trabajo discográfico incluye grabaciones para sellos como Naxos, Alpha, Glossa y Enchiriadis, y algunas de sus actuaciones han sido retransmitidas por Mezzo, RTVE y otras emisoras europeas.
 

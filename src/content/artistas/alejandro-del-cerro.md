@@ -1,6 +1,5 @@
 ---
 nombre: "Alejandro del Cerro"
-lineas_nombre: ["Alejandro", "del Cerro"]
 cuerda: "tenor"
 rol: "Tenor"
 rol_en: "Tenor"

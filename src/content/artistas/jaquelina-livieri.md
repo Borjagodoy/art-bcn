@@ -30,7 +30,7 @@ repertorio:
 
 La versatilidad y la sensibilidad musical definen la trayectoria de Jaquelina Livieri. Con una carrera que se desarrolla entre Europa y Latinoamérica, esta soprano lírica de coloratura ha construido un recorrido artístico en el que conviven el gran repertorio operístico y una intensa actividad sinfónica, siempre al servicio de una interpretación elegante y profundamente musical.
 
-Habitual de escenarios como el Teatro Colón de Buenos Aires, el Teatro Real de Madrid y el Teatro Comunale de Módena, ha dado vida a personajes tan diversos como Liù (*Turandot*), Micaela (*Carmen*), Violetta (*La Traviata*), Giulietta (*I Capuleti e i Montecchi*), Antonia (*Les contes d'Hoffmann*), Fiordiligi (*Così fan tutte*), Pamina (*Die Zauberflöte*), Susanna (*Le nozze di Figaro*), Norina (Don Pasquale) o Agnès (*Written on Skin*), colaborando con algunas de las principales instituciones líricas de Europa y Latinoamérica.
+Habitual de escenarios como el Teatro Colón de Buenos Aires, el Teatro Real de Madrid y el Teatro Comunale de Módena, ha dado vida a personajes tan diversos como Liù (*Turandot*), Micaela (*Carmen*), Violetta (*La Traviata*), Giulietta (*I Capuleti e i Montecchi*), Antonia (*Les contes d'Hoffmann*), Fiordiligi (*Così fan tutte*), Pamina (*Die Zauberflöte*), Susanna (*Le nozze di Figaro*), Norina (*Don Pasquale*) o Agnès (*Written on Skin*), colaborando con algunas de las principales instituciones líricas de Europa y Latinoamérica.
 
 Su actividad artística se extiende también al repertorio sinfónico, con interpretaciones de obras de Mahler, Beethoven, Mozart, Pergolesi o Puccini junto a destacadas orquestas de ambos continentes.
 

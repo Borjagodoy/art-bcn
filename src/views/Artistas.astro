@@ -45,16 +45,13 @@ const usadas = (Object.keys(marca) as (keyof typeof marca)[]).filter((k) => arti
           <div class="panel" id={`p-${g.cuerda}`}>
             <ul>
               {g.lista.map((a) => (
-                <li><a href={rutaArtista(a.id, lang)}>{a.data.nombre}{a.data.nota && <sup title={tx.notas[a.data.nota]}>{marca[a.data.nota]}</sup>}</a></li>
+                <li><a href={rutaArtista(a.id, lang)}>{a.data.nombre}</a></li>
               ))}
             </ul>
           </div>
         </div>
       ))}
     </div>
-    <ul class="leyenda">
-      {usadas.map((k) => <li>{marca[k]} {tx.notas[k]}</li>)}
-    </ul>
   </div>
   <div class="sec"></div>
   <script>

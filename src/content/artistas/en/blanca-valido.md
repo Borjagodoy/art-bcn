@@ -4,7 +4,7 @@ nombre: "Blanca Valido"
 
 Blanca Valido has developed an established career on Spain’s leading stages, with a particularly strong presence in opera and zarzuela. Recent highlights include her debut at the Teatro de la Zarzuela as Soledad in *La Revoltosa*, as well as her participation in Martín y Soler’s *El vizconde* at the Fundación Juan March, a production subsequently presented in Bogotá and Medellín.
 
-Her operatic roles include Maddalena (*Rigoletto*), Flora (*La Traviata*), Suzuki (*Madama Butterfly*), Lola (*Cavalleria rusticana*), Dinah (*Trouble in Tahiti*) and the Second Lady (*Die Zauberflöte*). She has also appeared in productions of *Il barbiere di Siviglia*, *Il trovatore*, *Gianni Schicchi* and María Moliner. Her close association with the zarzuela repertoire encompasses works such as *La verbena de la Paloma*, *La Revoltosa*, *Los claveles* and *La Dolorosa*.
+Her operatic roles include Maddalena (*Rigoletto*), Flora (*La Traviata*), Suzuki (*Madama Butterfly*), Lola (*Cavalleria rusticana*), Dinah (*Trouble in Tahiti*) and the Second Lady (*Die Zauberflöte*). She has also appeared in productions of *Il barbiere di Siviglia*, *Il trovatore*, *Gianni Schicchi* and *María Moliner*. Her close association with the zarzuela repertoire encompasses works such as *La verbena de la Paloma*, *La Revoltosa*, *Los claveles* and *La Dolorosa*.
 
 Her concert engagements have taken her to major concert halls throughout Spain and on zarzuela and song tours to Japan and South Korea, including performances at the Seoul Arts Center. Her symphonic repertoire includes works by Händel, Mozart, Rossini, Pergolesi, Bach and Verdi.
 

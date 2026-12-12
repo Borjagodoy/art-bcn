@@ -1,5 +1,6 @@
 ---
 nombre: "David Costa García"
+lineas_nombre: ["David Costa", "García"]
 cuerda: "baritono"
 rol: "Barítono"
 rol_en: "Baritone"

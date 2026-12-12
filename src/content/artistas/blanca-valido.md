@@ -30,7 +30,7 @@ repertorio:
 
 Blanca Valido ha desarrollado una sólida carrera en los principales escenarios españoles, con una presencia especialmente destacada en la ópera y la zarzuela. Entre sus compromisos recientes destaca su debut en el Teatro de la Zarzuela como Soledad en *La Revoltosa*, así como su participación en *El vizconde* de Martín y Soler en la Fundación Juan March, producción que posteriormente presentó en Bogotá y Medellín.
 
-En escena ha interpretado personajes como Maddalena (*Rigoletto*), Flora (*La traviata*), Suzuki (*Madama Butterfly*), Lola (*Cavalleria rusticana*), Dinah (*Trouble in Tahiti*) y la Segunda Dama (*Die Zauberflöte*), además de participar en títulos como *Il barbiere di Siviglia*, *Il trovatore*, *Gianni Schicchi* y María Moliner. Su especial vinculación con la zarzuela incluye títulos como *La verbena de la Paloma*, *La Revoltosa*, *Los claveles* y *La Dolorosa*.
+En escena ha interpretado personajes como Maddalena (*Rigoletto*), Flora (*La traviata*), Suzuki (*Madama Butterfly*), Lola (*Cavalleria rusticana*), Dinah (*Trouble in Tahiti*) y la Segunda Dama (*Die Zauberflöte*), además de participar en títulos como *Il barbiere di Siviglia*, *Il trovatore*, *Gianni Schicchi* y *María Moliner*. Su especial vinculación con la zarzuela incluye títulos como *La verbena de la Paloma*, *La Revoltosa*, *Los claveles* y *La Dolorosa*.
 
 Su actividad concertística la ha llevado a destacados auditorios españoles y a giras de zarzuela y canción por Japón y Corea del Sur, con actuaciones en el Seoul Arts Center. En el ámbito sinfónico ha interpretado obras de Händel, Mozart, Rossini, Pergolesi, Bach y Verdi.
 

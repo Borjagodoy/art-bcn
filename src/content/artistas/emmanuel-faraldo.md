@@ -30,7 +30,7 @@ repertorio:
 
 Con presencia en los principales escenarios españoles, Emmanuel Faraldo ha desarrollado una carrera que combina el gran repertorio lírico-ligero con una marcada dimensión internacional. Su trayectoria le ha llevado a interpretar numerosos papeles en teatros como el Teatro Real, el Gran Teatre del Liceu, el Teatro de la Zarzuela, la Maestranza de Sevilla, la Ópera de Oviedo y la Ópera de Tenerife, así como en el Festival Rossini de Pesaro, el Teatro Colón de Buenos Aires y la Ópera Nacional de Lituania.
 
-Entre sus personajes figuran Idamante (*Idomeneo*), Ernesto (Don Pasquale), Nemorino (*L'elisir d'amore*), Arturo (*Lucia di Lammermoor*), Libenskof (*Il viaggio a Reims*), Remendado (*Carmen*), Belfiore (*La finta giardiniera*), Scaramuccio (*Ariadne auf Naxos*) y Arturo (*I Puritani*), además de participar en títulos como *La bohème*, *Samson et Dalila*, *La Traviata*, *Capriccio* y *Roméo et Juliette*.
+Entre sus personajes figuran Idamante (*Idomeneo*), Ernesto (*Don Pasquale*), Nemorino (*L'elisir d'amore*), Arturo (*Lucia di Lammermoor*), Libenskof (*Il viaggio a Reims*), Remendado (*Carmen*), Belfiore (*La finta giardiniera*), Scaramuccio (*Ariadne auf Naxos*) y Arturo (*I Puritani*), además de participar en títulos como *La bohème*, *Samson et Dalila*, *La Traviata*, *Capriccio* y *Roméo et Juliette*.
 
 Su actividad se extiende también al repertorio sinfónico y de oratorio, con obras como el *Messiah* de Händel, el *Requiem* de Mozart, la *Messa di Gloria* de Puccini, el *Stabat Mater* de Rossini y *Carmina Burana* de Orff.
 
