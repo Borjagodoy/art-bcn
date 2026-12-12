@@ -510,3 +510,6 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 .ver-cuerda { padding-bottom: clamp(3rem, 6vw, 5rem); }
 /* ficha: blanco y negro fijo, sin animación en críticas */
 .destacada.fija .cw { opacity: 1 !important; }
+/* ficha: críticas a todo el ancho, alineadas a la izquierda */
+@media (min-width: 900px) { .destacada.fija { grid-template-columns: 1fr; } .destacada.fija > .citas, .destacada.fija > p { grid-column: 1 / -1 !important; } }
+.destacada.fija .cita p { max-width: none; }
