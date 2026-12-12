@@ -540,3 +540,6 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 }
 .familia.rotulo { font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.25; }
 @media (min-width: 900px) { .nos { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+/* Ficha: tema claro forzado (fondo blanco, texto negro) */
+html { background: #fff; color-scheme: light; }
+.banner { background: #fff; }
