@@ -384,3 +384,17 @@ body[data-tono='oscuro'] .cuerda ul a:hover, body[data-tono='oscuro'] .cuerda ul
 .ph .rl { display: block; color: var(--mut); font-size: .88rem; margin-top: .2rem; }
 .ph:hover .nm { color: #f4b41a; }
 body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
+
+/* Carrusel: intercalado y zoom como la web anterior */
+.mq { overflow-y: hidden; padding: 3.5rem 0 5.5rem; overscroll-behavior-x: contain; }
+.mq-set { align-items: flex-start; gap: .7rem; padding: 0 .7rem 0 0; }
+.mq-set li { width: clamp(9rem, 18vw, 13rem); position: relative; transition: transform .35s var(--ease); transform-origin: center; }
+.mq-set li:nth-child(even) { margin-top: 3rem; }
+.mq-set li:hover, .mq-set li:focus-within { transform: scale(1.4); z-index: 2; }
+.ph .fr { border: 1px solid var(--hair); }
+.ph:hover .fr, .ph:focus-visible .fr { border-color: var(--ink); }
+.ph:hover img, .ph:focus-visible img { transform: none; }
+.ph .nm { font-size: .9rem; margin-top: .8rem; }
+.ph .rl { font-size: .85rem; }
+.voces { padding-bottom: clamp(1rem, 3vw, 2rem); }
+.voces-hd { margin-bottom: 0; }
