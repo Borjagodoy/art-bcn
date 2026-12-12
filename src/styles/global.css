@@ -622,3 +622,6 @@ html.intro .fila-claim .simbolo g { animation: gira-intro 2s cubic-bezier(.25, .
 @keyframes gira-intro { from { transform: rotate(-540deg); } }
 html.intro .portada .marca .l { animation-delay: calc(2.45s + var(--i) * 45ms); }
 html.intro .fila-claim .claim { animation-delay: 3s; }
+/* Carrusel: al ampliar un retrato, el nombre y la cuerda van sobre una caja amarilla que tapa los nombres vecinos */
+.mq-set li:hover .ph, .mq-set li:focus-within .ph { background: #f4b41a; padding-bottom: .55rem; box-shadow: 0 0 0 1px #f4b41a; }
+.mq-set li:hover .ph .nm, .mq-set li:hover .ph .rl, .mq-set li:focus-within .ph .nm, .mq-set li:focus-within .ph .rl { color: #000; padding-inline: .5rem; }
