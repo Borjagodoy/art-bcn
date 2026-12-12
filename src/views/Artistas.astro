@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Card from '../components/Card.astro';
 import { getArtistas, porCuerda } from '../lib/datos';
 import { ruta, rutaArtista, t, type Lang } from '../lib/i18n';
 import { SITE } from '../../astro.config.mjs';
@@ -31,32 +30,30 @@ const jsonld = [
     ],
   },
 ];
-let primero = true;
+const marca = { espana: '*', 'general-manager': '**', opera: '***' } as const;
+const usadas = (Object.keys(marca) as (keyof typeof marca)[]).filter((k) => artistas.some((a) => a.data.nota === k));
 ---
 <Base lang={lang} title={tx.meta.artistas} description={tx.meta.artistasDesc} alt={ruta('artistas', otro)} activa="artistas" jsonld={jsonld}>
   <header class="wrap pg-hd">
     <h1>{tx.artistasTitulo}</h1>
-    <p>{tx.artistasIntro}</p>
   </header>
   <div class="wrap">
-    <ul class="chips" aria-label={lang === 'es' ? 'Ir a una cuerda' : 'Jump to voice type'}>
-      {grupos.map((g) => <li><a href={`#${g.cuerda}`}>{tx.cuerdasPlural[g.cuerda]} <span class="n">{g.lista.length}</span></a></li>)}
-    </ul>
-    {grupos.map((g) => (
-      <section class="grupo" id={g.cuerda} aria-labelledby={`h-${g.cuerda}`}>
-        <h2 id={`h-${g.cuerda}`}>{tx.cuerdasPlural[g.cuerda]} <small>{g.lista.length}</small></h2>
-        <ul class="rejilla">
-          {g.lista.map((a) => {
-            const eager = primero; primero = false;
-            return <li class="rv"><Card a={a} lang={lang} nota eager={eager} /></li>;
-          })}
-        </ul>
-      </section>
-    ))}
+    <div class="acc">
+      {grupos.map((g) => (
+        <details class="ac" id={g.cuerda}>
+          <summary><span>{tx.cuerdasPlural[g.cuerda]}</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="panel">
+            <ul>
+              {g.lista.map((a) => (
+                <li><a href={rutaArtista(a.id, lang)}>{a.data.nombre}{a.data.nota && <sup title={tx.notas[a.data.nota]}>{marca[a.data.nota]}</sup>}</a></li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </div>
     <ul class="leyenda">
-      <li>* {tx.notas.espana}</li>
-      <li>** {tx.notas['general-manager']}</li>
-      <li>*** {tx.notas.opera}</li>
+      {usadas.map((k) => <li>{marca[k]} {tx.notas[k]}</li>)}
     </ul>
   </div>
   <div class="sec"></div>
