@@ -543,3 +543,4 @@ body:not([data-tono='oscuro']) .ph:hover .nm { color: inherit; }
 /* Ficha: tema claro forzado (fondo blanco, texto negro) */
 html { background: #fff; color-scheme: light; }
 .banner { background: #fff; }
+.yt img { filter: none; opacity: 1; }
