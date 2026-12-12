@@ -13,11 +13,12 @@ interface Props {
   alt?: string;
   activa?: Ruta;
   tema?: 'dark' | 'light';
+  soloClaro?: boolean;
   image?: string;
   jsonld?: object[];
   type?: string;
 }
-const { lang, alt, activa, tema = 'light', ...seo } = Astro.props;
+const { lang, alt, activa, tema = 'light', soloClaro = false, ...seo } = Astro.props;
 const tx = t[lang];
 const path = Astro.url.pathname;
 const otro: Lang = lang === 'es' ? 'en' : 'es';
@@ -26,12 +27,12 @@ const nav: Ruta[] = ['artistas', 'criticas', 'nosotros'];
 const anio = new Date().getFullYear();
 ---
 <!doctype html>
-<html lang={lang} data-theme={tema}>
+<html lang={lang} data-theme={tema} class:list={[{ "solo-claro": soloClaro }]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="only light" />
-    <meta name="darkreader-lock" />
+    {soloClaro && <meta name="color-scheme" content="only light" />}
+    {soloClaro && <meta name="darkreader-lock" />}
     <meta name="theme-color" content={tema === 'dark' ? '#000000' : '#ffffff'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />

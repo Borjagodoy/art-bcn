@@ -49,7 +49,7 @@ const jsonld = [
   },
 ];
 ---
-<Base lang={lang} tema="light" title={`${d.nombre} · ${rol} · artists.bcn`} description={desc} alt={rutaArtista(a.id, otro)} activa="artistas" image={banner.src} type="profile" jsonld={jsonld}>
+<Base lang={lang} tema="light" soloClaro title={`${d.nombre} · ${rol} · artists.bcn`} description={desc} alt={rutaArtista(a.id, otro)} activa="artistas" image={banner.src} type="profile" jsonld={jsonld}>
   <div class="banner">
     <Image src={d.banner} alt={`${d.nombre}`} widths={[640, 960, 1440, 1600]} sizes="100vw" loading="eager" fetchpriority="high" style={`object-position:${d.foco_banner}`} />
   </div>
