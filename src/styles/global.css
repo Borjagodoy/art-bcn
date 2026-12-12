@@ -550,3 +550,6 @@ html[data-theme='dark'] { background: #000; color-scheme: dark; }
 .banner{background:#fff;width:100%;max-width:1920px;margin:1.5rem auto 0}
 /* Solo la ficha de artista es siempre clara: que el modo oscuro del navegador no la oscurezca */
 html.solo-claro{color-scheme:only light}
+/* Carrusel: a todo el ancho, con un fundido corto solo en el borde de la pantalla */
+.voces .mq{max-width:none;-webkit-mask-image:linear-gradient(90deg,#0000,#000 3% 97%,#0000);mask-image:linear-gradient(90deg,#0000,#000 3% 97%,#0000)}
+@media (max-width:760px){.voces .mq{-webkit-mask-image:none;mask-image:none}}
