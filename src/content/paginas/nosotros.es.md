@@ -3,7 +3,7 @@ titulo: "Nosotros"
 descripcion: "artists.bcn nace en Barcelona en 2010 de la mano de Concha Alhambra: una agencia de representación lírica cercana al artista, humana y basada en la colaboración."
 ---
 
-Soy Concha Alhambra, la artífice de que hoy exista **artists.bcn**.
+Soy Concha Alhambra, la artífice de que hoy exista artists.bcn.
 
 Después de muchos años dedicada al periodismo, la publicidad y la producción audiovisual, entre otras cosas, descubrí casi por casualidad que podía convertir mi pasión por la lírica y la música clásica en una forma de vida.
 

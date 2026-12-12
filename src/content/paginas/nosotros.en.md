@@ -3,7 +3,7 @@ titulo: "About us"
 descripcion: "artists.bcn was founded in Barcelona in 2010 by Concha Alhambra: an opera and concert management agency that puts the artist first, built on trust and collaboration."
 ---
 
-I’m Concha Alhambra, the person behind **artists.bcn**.
+I’m Concha Alhambra, the person behind artists.bcn.
 
 After many years working in journalism, advertising and audiovisual production, among other things, I discovered almost by chance that my passion for opera and classical music could become a way of life.
 
