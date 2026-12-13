@@ -652,3 +652,5 @@ html.intro .fila-claim .claim { animation-delay: 3s; }
 @media (min-width: 760px) {
   .rep-videos:not(.dos) .vids .videos:has(.yt + .yt) { grid-template-columns: 1fr 1fr; max-width: none; }
 }
+/* Jaquelina Livieri: en el móvil se mantiene el mismo encuadre panorámico que en el ordenador */
+@media (max-width: 760px) { .banner[data-artista="jaquelina-livieri"] { aspect-ratio: 3 / 1; } }
