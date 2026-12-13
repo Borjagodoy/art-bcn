@@ -617,11 +617,11 @@ html.solo-claro{color-scheme:only light}
 html.intro .intro-velo { display: block; position: fixed; inset: 0; z-index: 40; background: #000; transition: opacity .8s var(--ease) .35s; }
 html.intro-fin .intro-velo { opacity: 0; pointer-events: none; }
 html.intro:not(.intro-fin) body { overflow: hidden; }
-html.intro .fila-claim .simbolo { position: relative; z-index: 50; transition: translate 1.1s var(--ease), scale 1.1s var(--ease); animation-delay: 3.4s; }
-html.intro .fila-claim .simbolo g { animation: gira-intro 2s cubic-bezier(.25, .6, .3, 1) both; }
-@keyframes gira-intro { from { transform: rotate(-540deg); } }
-html.intro .portada .marca .l { animation-delay: calc(2.45s + var(--i) * 45ms); }
-html.intro .fila-claim .claim { animation-delay: 3s; }
+html.intro .fila-claim .simbolo { position: relative; z-index: 50; transition: translate 1.1s var(--ease), scale 1.1s var(--ease); animation-delay: 5.4s; }
+html.intro .fila-claim .simbolo g { animation: gira-intro 4s cubic-bezier(.25, .6, .3, 1) both; }
+@keyframes gira-intro { from { transform: rotate(-900deg); } }
+html.intro .portada .marca .l { animation-delay: calc(4.45s + var(--i) * 45ms); }
+html.intro .fila-claim .claim { animation-delay: 5s; }
 /* Carrusel: al ampliar un retrato, el nombre y la cuerda van sobre una caja amarilla que tapa los nombres vecinos */
 .mq-set li:hover .ph, .mq-set li:focus-within .ph { background: #f4b41a; padding-bottom: .55rem; box-shadow: 0 0 0 1px #f4b41a; }
 .mq-set li:hover .ph .nm, .mq-set li:hover .ph .rl, .mq-set li:focus-within .ph .nm, .mq-set li:focus-within .ph .rl { color: #000; padding-inline: .5rem; }
