@@ -6,7 +6,7 @@ rol_en: "Soprano"
 orden: 2
 retrato: "../../assets/artistas/jaquelina-livieri-retrato.jpg"
 banner: "../../assets/artistas/jaquelina-livieri-banner.jpg"
-foco_banner: "50% 6%"
+foco_banner: "50% 50%"
 videos: ["https://youtu.be/0tanLXuaYWo"]
 cv_es: "/cv/jaquelina-livieri.pdf"
 cv_en: "/cv/jaquelina-livieri-en.pdf"
