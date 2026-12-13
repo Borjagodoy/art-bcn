@@ -1,0 +1,39 @@
+# Publica la web en el hosting de Loading por FTP cada vez que se sube algo a main.
+# Necesita tres secretos en GitHub (Settings > Secrets and variables > Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD  (y opcional FTP_DIR, por defecto public_html/)
+name: Desplegar en Loading
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy-loading
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar accesos FTP
+        id: check
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then echo "Sin secretos FTP: no se despliega."; echo "ok=false" >> "$GITHUB_OUTPUT"; else echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Compilar
+        if: steps.check.outputs.ok == 'true'
+        run: npm ci && npm run build
+      - name: Subir por FTP
+        if: steps.check.outputs.ok == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_DIR || 'public_html/' }}
