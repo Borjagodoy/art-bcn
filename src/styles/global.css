@@ -654,3 +654,6 @@ html.intro .fila-claim .claim { animation-delay: 5s; }
 }
 /* Jaquelina Livieri: en el móvil se mantiene el mismo encuadre panorámico que en el ordenador */
 @media (max-width: 760px) { .banner[data-artista="jaquelina-livieri"] { aspect-ratio: 3 / 1; } }
+/* Portada: título y frase más abajo, con más aire bajo el menú */
+.portada { min-height: calc(100svh - 4.25rem); }
+@media (max-width: 760px) { .portada { min-height: 0; padding-top: 9rem; } }
