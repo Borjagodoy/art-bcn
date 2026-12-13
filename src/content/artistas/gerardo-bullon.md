@@ -6,7 +6,7 @@ rol_en: "Baritone"
 orden: 20
 retrato: "../../assets/artistas/gerardo-bullon-retrato.jpg"
 banner: "../../assets/artistas/gerardo-bullon-banner.jpg"
-foco_banner: "89% 35%"
+foco_banner: "66% 50%"
 videos: ["https://youtu.be/y33Ugor_YLE"]
 cv_es: "/cv/gerardo-bullon.pdf"
 cv_en: "/cv/gerardo-bullon-en.pdf"
