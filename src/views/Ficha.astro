@@ -81,7 +81,7 @@ const jsonld = [
     {(d.repertorio.length > 0 || d.videos.length > 0) && (
       <div class={`rep-videos${d.repertorio.length > 0 && d.videos.length > 0 ? ' dos' : ''}`}>
         {d.repertorio.length > 0 && (
-          <section class="lado" aria-labelledby="h-rep">
+          <section class="lado" data-artista={a.id} aria-labelledby="h-rep">
             <h2 id="h-rep">{tx.repertorio}</h2>
             {d.repertorio.map((r) => (
               <div class="rep">

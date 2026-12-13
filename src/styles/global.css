@@ -646,3 +646,9 @@ html.intro .fila-claim .claim { animation-delay: 3s; }
 .ph .fr, .ph:hover .fr, .ph:focus-visible .fr { border-color: #f4b41a; }
 /* Logo de la barra del menú todo en blanco (también "management") */
 .hd .logo img { filter: brightness(0) invert(1) !important; }
+/* David Costa García: repertorio corto; la caja ocupa lo mismo que en las demás fichas (8 títulos en 2 categorías) */
+@media (min-width: 900px) { .lado[data-artista="david-costa"] { min-height: 31.2rem; } }
+/* Fichas sin repertorio y con dos vídeos (Vivica Genaux): vídeos uno al lado del otro */
+@media (min-width: 760px) {
+  .rep-videos:not(.dos) .vids .videos:has(.yt + .yt) { grid-template-columns: 1fr 1fr; max-width: none; }
+}
