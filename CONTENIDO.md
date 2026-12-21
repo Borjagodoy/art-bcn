@@ -1,5 +1,7 @@
 # Cómo editar el contenido de artists.bcn
 
+> **Nuevo:** el contenido se puede editar desde Storyblok. Ver [STORYBLOK.md](STORYBLOK.md). Con Storyblok activo, estos Markdown se regeneran en cada compilación, así que los cambios se hacen allí.
+
 Todo el contenido vive en `src/content/`. Cada artista, crítica o página es un archivo Markdown. Si un dato está mal escrito, `npm run build` falla y explica en español qué falta.
 
 ## Añadir o editar un artista
