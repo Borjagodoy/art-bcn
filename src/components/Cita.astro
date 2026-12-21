@@ -1,10 +1,11 @@
 ---
 import { citaHtml, obraDe, teatroDe, type Artista, type Critica } from '../lib/datos';
+import { blok } from '../lib/storyblok';
 import { fechaCorta, type Lang } from '../lib/i18n';
 interface Props { c: Critica; a?: Artista; lang: Lang; enlace?: boolean; produccion?: boolean }
 const { c, a, lang, enlace = true, produccion = true } = Astro.props;
 ---
-<blockquote class="cita">
+<blockquote class="cita" {...blok(c.data.sb)}>
   <p set:html={citaHtml(c, a, lang)} />
   <footer>
     <span class="l1"><cite>{c.data.medio}</cite>{c.data.autor && <> · {c.data.autor}</>} · <time datetime={c.data.fecha.toISOString().slice(0, 10)}>{fechaCorta(c.data.fecha)}</time></span>

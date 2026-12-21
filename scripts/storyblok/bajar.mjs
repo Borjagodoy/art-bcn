@@ -29,6 +29,10 @@ async function cdn(ruta, params = {}) {
   throw new Error(`[storyblok] ${ruta}: demasiadas peticiones`);
 }
 
+let SPACE = '';
+/** Datos para el clic-para-editar del editor visual (lo mismo que storyblokEditable). */
+const sbDe = (story, blok) => (blok?._uid && SPACE ? JSON.stringify({ name: blok.component, space: SPACE, uid: blok._uid, id: String(story.id) }) : undefined);
+
 async function todas(starts_with, language) {
   const out = [];
   for (let page = 1; ; page++) {
@@ -86,6 +90,8 @@ const D = {
   og: path.join(RAIZ, 'public/og'),
 };
 
+SPACE = String((await cdn('/spaces/me')).json.space.id);
+
 // --- Artistas
 const [artES, artEN] = await Promise.all([todas('artistas/'), todas('artistas/', 'en')]);
 const enDe = Object.fromEntries(artEN.map((s) => [s.uuid, s.content]));
@@ -109,6 +115,7 @@ for (const s of artES) {
   if (sb) {
     const conImagen = await imagen(sb.imagen, path.join(D.img, `${s.slug}-seo.jpg`));
     seo = {
+      sb: sbDe(s, sb),
       titulo: sb.titulo || undefined,
       titulo_en: distinto(sbEn?.titulo, sb.titulo),
       descripcion: sb.descripcion || undefined,
@@ -137,8 +144,9 @@ for (const s of artES) {
     web_en: distinto(e.web, c.web),
     cv_es, cv_en,
     publicado: true,
+    sb: sbDe(s, c),
     seo,
-    repertorio: (c.repertorio ?? []).map((b, i) => ({ tipo: b.tipo, tipo_en: e.repertorio?.[i]?.tipo || b.tipo, obras: lineas(b.obras) })),
+    repertorio: (c.repertorio ?? []).map((b, i) => ({ tipo: b.tipo, tipo_en: e.repertorio?.[i]?.tipo || b.tipo, obras: lineas(b.obras), sb: sbDe(s, b) })),
   }, c.bio ?? ''));
   const bioEn = distinto(e.bio, c.bio);
   if (bioEn) fs.writeFileSync(path.join(D.artEn, `${s.slug}.md`), md({ nombre: c.nombre }, bioEn));
@@ -168,6 +176,7 @@ for (const s of criES) {
     destacada_ficha: !!c.destacada_ficha,
     en_pagina_criticas: c.en_pagina_criticas !== false,
     resaltar: c.resaltar || undefined,
+    sb: sbDe(s, c),
     cita_es: c.cita,
     cita_en: e.cita || c.cita,
   }));
@@ -183,6 +192,7 @@ try {
   fs.rmSync(path.join(D.nos, 'seo.jpg'), { force: true });
   const conImagen = await imagen(sb.imagen, path.join(D.nos, 'seo.jpg'));
   const seoPag = (x) => ({
+    sb: sbDe(es, c),
     seo_titulo: x.titulo || undefined,
     seo_descripcion: x.descripcion || undefined,
     seo_imagen: conImagen ? '../../assets/nosotros/seo.jpg' : undefined,
@@ -222,6 +232,7 @@ try {
     if (ven) poner(out.en, x.ruta, ven);
   }
   out.seo.noindex_rutas = noindexRutas;
+  out._sb = sbDe(es, es.content);
   fs.writeFileSync(path.join(RAIZ, 'src/lib/textos.json'), JSON.stringify(out, null, 2) + '\n');
   console.log('[storyblok] Textos y ajustes');
 } catch (err) {

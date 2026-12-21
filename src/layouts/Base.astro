@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { Image } from 'astro:assets';
 import Seo from '../components/Seo.astro';
+import { AJUSTES } from '../lib/storyblok';
 import logoNegro from '../assets/logo-negro.png';
 import logoBlanco from '../assets/logo-blanco.png';
 import { CONTACTO, mailto, ruta, t, type Lang, type Ruta } from '../lib/i18n';
@@ -46,7 +47,7 @@ const anio = new Date().getFullYear();
   </head>
   <body>
     <a class="skip" href="#main">{tx.saltar}</a>
-    <header class="hd" data-tema="dark">
+    <header class="hd" data-tema="dark" {...AJUSTES}>
       <div class="wrap">
         <a class="logo" href={ruta('inicio', lang)} aria-label={tx.logo}>
           <Image src={logoBlanco} alt="" width={140} height={30} densities={[1, 2]} loading="eager" />
@@ -62,7 +63,7 @@ const anio = new Date().getFullYear();
     <main id="main">
       <slot />
     </main>
-    <footer class="ft" data-tema="dark">
+    <footer class="ft" data-tema="dark" {...AJUSTES}>
       <div class="wrap">
         <div>
           <b>{lang === 'es' ? 'Contacto' : 'Contact'}</b>
@@ -192,6 +193,24 @@ const anio = new Date().getFullYear();
         b.replaceChildren(f);
         b.removeAttribute('data-id');
       });
+    </script>
+    <script is:inline>
+      // Editor visual de Storyblok: solo se carga dentro de Storyblok (la URL lleva ?_storyblok=…).
+      if (/[?&]_storyblok=/.test(location.search)) {
+        var sb = document.createElement('script');
+        sb.src = 'https://app.storyblok.com/f/storyblok-v2-latest.js';
+        sb.onload = function () {
+          var bridge = new window.StoryblokBridge();
+          bridge.on(['published', 'unpublished'], function () {
+            var t = document.createElement('div');
+            t.textContent = 'Publicado. La web se está actualizando; esta vista se recarga en 1 minuto.';
+            t.style.cssText = 'position:fixed;left:1rem;bottom:1rem;z-index:99;background:#000;color:#fff;padding:.8rem 1rem;font:14px/1.4 Tahoma,Verdana,sans-serif';
+            document.body.appendChild(t);
+            setTimeout(function () { location.reload(); }, 60000);
+          });
+        };
+        document.head.appendChild(sb);
+      }
     </script>
   </body>
 </html>

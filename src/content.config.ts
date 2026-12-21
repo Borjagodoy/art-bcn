@@ -24,11 +24,13 @@ const artistas = defineCollection({
       cv_es: z.string().optional(),
       cv_en: z.string().optional(),
       repertorio: z
-        .array(z.object({ tipo: z.string(), tipo_en: z.string().optional(), obras: z.array(z.string()) }))
+        .array(z.object({ tipo: z.string(), tipo_en: z.string().optional(), obras: z.array(z.string()), sb: z.string().optional() }))
         .default([]),
       publicado: z.boolean().default(true),
+      sb: z.string().optional(),
       seo: z
         .object({
+          sb: z.string().optional(),
           titulo: z.string().optional(),
           titulo_en: z.string().optional(),
           descripcion: z.string().optional(),
@@ -63,6 +65,7 @@ const criticas = defineCollection({
     en_pagina_criticas: z.boolean().default(true),
     resaltar: z.string().optional(),
     cita_es: z.string(),
+    sb: z.string().optional(),
     cita_en: z.string().optional(),
   }),
 });
@@ -78,6 +81,7 @@ const paginas = defineCollection({
       seo_imagen: image().optional(),
       noindex: z.boolean().default(false),
       canonical: z.url().optional(),
+      sb: z.string().optional(),
     }),
 });
 

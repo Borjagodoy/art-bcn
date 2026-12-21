@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getArtistas, porCuerda } from '../lib/datos';
+import { AJUSTES } from '../lib/storyblok';
 import { SEO, ruta, rutaArtista, t, type Lang } from '../lib/i18n';
 import { SITE } from '../../astro.config.mjs';
 
@@ -34,7 +35,7 @@ const marca = { espana: '*', 'general-manager': '**', opera: '***' } as const;
 const usadas = (Object.keys(marca) as (keyof typeof marca)[]).filter((k) => artistas.some((a) => a.data.nota === k));
 ---
 <Base image={SEO.og.artistas || undefined} lang={lang} title={tx.meta.artistas} description={tx.meta.artistasDesc} alt={ruta('artistas', otro)} activa="artistas" jsonld={jsonld}>
-  <header class="wrap pg-hd">
+  <header class="wrap pg-hd" {...AJUSTES}>
     <h1>{tx.artistasTitulo}</h1>
   </header>
   <div class="wrap">

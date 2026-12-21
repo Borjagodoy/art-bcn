@@ -177,6 +177,9 @@ async function nosotros() {
 }
 
 async function ajustes() {
+  // Los textos ya editados en Storyblok se respetan: solo se rellenan los campos nuevos.
+  const ya = await buscar('ajustes');
+  const previo = ya ? (await mapi(`${S}/stories/${ya.id}`)).story.content : {};
   const content = { component: 'ajustes' };
   for (const x of textosPlanos()) {
     content[x.nombre] = x.es;
@@ -184,12 +187,19 @@ async function ajustes() {
   }
   content.og_defecto = await asset('public/og.jpg');
   content.org_temas = ['Ópera', 'Opera', 'Música clásica', 'Artist management'].join('\n');
+  for (const [k, v] of Object.entries(previo)) if (v !== '' && v !== null && v !== undefined && !(v?.fieldtype === 'asset' && !v.filename)) content[k] = v;
   await guardar({ name: 'Textos y ajustes', slug: 'ajustes', content });
   console.log('✓ Textos y ajustes');
 }
 
 await idioma();
 await bloques();
+if (process.env.SOLO_ESQUEMA) {
+  // Actualiza bloques y textos nuevos sin tocar artistas, críticas ni Nosotros.
+  await ajustes();
+  console.log('\nListo (solo esquema y textos nuevos).');
+  process.exit(0);
+}
 const uuids = await artistas(await carpeta('artistas', 'Artistas'));
 await criticas(await carpeta('criticas', 'Críticas'), uuids);
 await nosotros();
