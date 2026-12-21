@@ -1,6 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import { AJUSTES, blok } from '../lib/storyblok';
+import { blok, secciones } from '../lib/storyblok';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import concha from '../assets/nosotros/concha-alhambra.jpg';
@@ -16,6 +16,7 @@ const { Content } = await render(pagina);
 const fotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/nosotros/familia-*.jpg', { eager: true })).map((m) => m.default);
 const otro = lang === 'es' ? 'en' : 'es';
 const p = pagina.data;
+const lista = secciones('nosotros', ['texto_con_foto', 'galeria_fotos']);
 const ogImg = p.seo_imagen ? (await getImage({ src: p.seo_imagen, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : undefined;
 const jsonld = [
   {
@@ -29,20 +30,26 @@ const jsonld = [
 ---
 <Base lang={lang} title={p.seo_titulo || `${p.titulo} · artists.bcn`} description={p.seo_descripcion || p.descripcion || tx.meta.homeDesc} image={ogImg} noindex={p.noindex} canonical={p.canonical} alt={ruta('nosotros', otro)} activa="nosotros" jsonld={jsonld}>
   <h1 class="sr">{tx.nosotrosTitulo}</h1>
-  <div class="wrap dos-col nos" style="align-items:start">
-    <figure class="foto-bn" {...blok(p.sb)}>
-      <Image src={concha} alt={CONTACTO.fundadora} widths={[360, 560]} sizes="(max-width: 900px) 90vw, 36vw" loading="eager" />
-    </figure>
-    <div class="texto-largo" {...blok(p.sb)}>
-      <Content />
-    </div>
-  </div>
-  <section class="sec" aria-labelledby="h-familia">
-    <div class="wrap">
-      <h2 id="h-familia" class="familia rotulo" {...AJUSTES}>{tx.familia}</h2>
-      <div class="collage" {...blok(p.sb)}>
-        {fotos.map((f) => <Image src={f} alt="" widths={[320, 480]} sizes="(max-width: 760px) 90vw, 30vw" />)}
+  {lista.map((sec) => {
+    if (sec.tipo === 'texto_con_foto') return (
+      <div class="wrap dos-col nos" style="align-items:start">
+        <figure class="foto-bn" {...blok(sec.sb)}>
+          <Image src={concha} alt={CONTACTO.fundadora} widths={[360, 560]} sizes="(max-width: 900px) 90vw, 36vw" loading="eager" />
+        </figure>
+        <div class="texto-largo" {...blok(sec.sb)}>
+          <Content />
+        </div>
       </div>
-    </div>
-  </section>
+    );
+    if (sec.tipo === 'galeria_fotos') return (
+      <section class="sec" aria-labelledby="h-familia">
+        <div class="wrap">
+          <h2 id="h-familia" class="familia rotulo" {...blok(sec.sb)}>{tx.familia}</h2>
+          <div class="collage" {...blok(sec.sb)}>
+            {fotos.map((f) => <Image src={f} alt="" widths={[320, 480]} sizes="(max-width: 760px) 90vw, 30vw" />)}
+          </div>
+        </div>
+      </section>
+    );
+  })}
 </Base>

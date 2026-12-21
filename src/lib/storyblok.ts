@@ -16,3 +16,15 @@ export function blok(sb?: string): Record<string, string> {
 
 /** Bloque "Textos y ajustes": cabecera, pie, portada y títulos de los listados. */
 export const AJUSTES = blok((textos as { _sb?: string })._sb);
+
+export type Seccion = { tipo: string; sb?: string; artistas?: string[] };
+type InfoPagina = { sb?: string; secciones?: Seccion[] };
+const paginas = ((textos as { paginas?: Record<string, InfoPagina> }).paginas ?? {}) as Record<string, InfoPagina>;
+
+/**
+ * Secciones de una página, en el orden de Storyblok (las que se quiten allí no salen).
+ * Sin Storyblok, todas las de siempre en su orden.
+ */
+export function secciones(pagina: 'inicio' | 'artistas' | 'criticas' | 'nosotros', porDefecto: string[]): Seccion[] {
+  return paginas[pagina]?.secciones ?? porDefecto.map((tipo) => ({ tipo }));
+}

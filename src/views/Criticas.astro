@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Cita from '../components/Cita.astro';
 import { getArtistas, getCriticas, obraDe, teatroDe } from '../lib/datos';
-import { AJUSTES } from '../lib/storyblok';
+import { blok, secciones } from '../lib/storyblok';
 import { SEO, ruta, rutaArtista, t, type Lang } from '../lib/i18n';
 import { SITE } from '../../astro.config.mjs';
 
@@ -18,6 +18,7 @@ for (const c of criticas) {
   grupos.set(k, [...(grupos.get(k) ?? []), c]);
 }
 const otro = lang === 'es' ? 'en' : 'es';
+const cabecera = secciones('criticas', ['cabecera_criticas']).find((s) => s.tipo === 'cabecera_criticas');
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -30,7 +31,7 @@ const jsonld = [
 ];
 ---
 <Base image={SEO.og.criticas || undefined} lang={lang} title={tx.meta.criticas} description={tx.meta.criticasDesc} alt={ruta('criticas', otro)} activa="criticas" jsonld={jsonld}>
-  <header class="wrap pg-hd" {...AJUSTES}>
+  <header class="wrap pg-hd" {...blok(cabecera?.sb)}>
     <h1>{tx.criticasTitulo}</h1>
   </header>
   <div class="wrap">

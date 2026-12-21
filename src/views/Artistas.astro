@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getArtistas, porCuerda } from '../lib/datos';
-import { AJUSTES } from '../lib/storyblok';
+import { blok, secciones } from '../lib/storyblok';
 import { SEO, ruta, rutaArtista, t, type Lang } from '../lib/i18n';
 import { SITE } from '../../astro.config.mjs';
 
@@ -11,6 +11,7 @@ const tx = t[lang];
 const artistas = await getArtistas();
 const grupos = porCuerda(artistas);
 const otro = lang === 'es' ? 'en' : 'es';
+const cabecera = secciones('artistas', ['cabecera_artistas']).find((s) => s.tipo === 'cabecera_artistas');
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -35,7 +36,7 @@ const marca = { espana: '*', 'general-manager': '**', opera: '***' } as const;
 const usadas = (Object.keys(marca) as (keyof typeof marca)[]).filter((k) => artistas.some((a) => a.data.nota === k));
 ---
 <Base image={SEO.og.artistas || undefined} lang={lang} title={tx.meta.artistas} description={tx.meta.artistasDesc} alt={ruta('artistas', otro)} activa="artistas" jsonld={jsonld}>
-  <header class="wrap pg-hd" {...AJUSTES}>
+  <header class="wrap pg-hd" {...blok(cabecera?.sb)}>
     <h1>{tx.artistasTitulo}</h1>
   </header>
   <div class="wrap">

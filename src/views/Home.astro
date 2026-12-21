@@ -4,7 +4,7 @@ import Cita from '../components/Cita.astro';
 import MarcaAnimada from '../components/MarcaAnimada.astro';
 import { Image } from 'astro:assets';
 import { getArtistas, getCriticas, mezcla } from '../lib/datos';
-import { AJUSTES } from '../lib/storyblok';
+import { blok, secciones } from '../lib/storyblok';
 import { SEO, CONTACTO, mailto, ruta, rutaArtista, t, type Lang } from '../lib/i18n';
 import { SITE } from '../../astro.config.mjs';
 
@@ -13,7 +13,12 @@ const { lang } = Astro.props;
 const tx = t[lang];
 const artistas = await getArtistas();
 const criticas = await getCriticas();
-const orden = mezcla(artistas);
+const lista = secciones('inicio', ['portada', 'carrusel_artistas', 'criticas_destacadas', 'resumen_nosotros']);
+/** Artistas del carrusel: los elegidos en Storyblok, en su orden; si no hay, todos alternando voces. */
+const ordenCarrusel = (ids?: string[]) => {
+  const elegidos = (ids ?? []).map((id) => artistas.find((a) => a.id === id)).filter((a) => a !== undefined);
+  return elegidos.length ? elegidos : mezcla(artistas);
+};
 const destacadas = criticas.filter((c) => c.data.destacada_home).slice(0, 2);
 const porId = new Map(artistas.map((a) => [a.id, a]));
 const otro = lang === 'es' ? 'en' : 'es';
@@ -32,66 +37,73 @@ const jsonld = [
     try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && !sessionStorage.getItem('intro-vista')) { document.documentElement.classList.add('intro'); sessionStorage.setItem('intro-vista', '1'); } } catch (e) {}
   </script>
   <div class="intro-velo" aria-hidden="true"></div>
-  <section class="portada wrap" data-tono="claro" {...AJUSTES} aria-labelledby="h-portada">
-    <h1 id="h-portada">
-      <span class="sr">artists.bcn. </span>
-      <span class="marca" aria-hidden="true">{[...'artists.bcn'].map((c, i) => <span class="l" style={`--i:${i}`}>{c}</span>)}</span>
-      <span class="fila-claim"><span class="claim">{tx.claim}</span><MarcaAnimada /></span>
-    </h1>
-  </section>
-  <script is:inline>
-    (function () {
-      var h = document.documentElement;
-      if (!h.classList.contains('intro')) return;
-      var s = document.querySelector('.fila-claim .simbolo');
-      if (!s) { h.classList.add('intro-fin'); return; }
-      scrollTo(0, 0);
-      var r = s.getBoundingClientRect();
-      var k = Math.min(innerWidth, innerHeight) * 0.34 / r.width;
-      s.style.translate = (innerWidth / 2 - (r.left + r.width / 2)) + 'px ' + (innerHeight / 2 - (r.top + r.height / 2)) + 'px';
-      s.style.scale = k;
-      setTimeout(function () { h.classList.add('intro-fin'); s.style.translate = ''; s.style.scale = ''; }, 4000);
-    })();
-  </script>
-
-  <section class="voces" data-tono="claro" aria-labelledby="h-voces">
-    <div class="wrap voces-hd" {...AJUSTES}>
-      <h2 id="h-voces" class="rotulo">{tx.nuestrasVoces}</h2>
-      <a class="enlace solo-escritorio" href={ruta('artistas', lang)}>{tx.verTodos} →</a>
-    </div>
-    <div class="mq" aria-label={tx.artistasTitulo}>
-      <div class="mq-track">
-        {[0, 1].map((k) => (
-          <ul class="mq-set" aria-hidden={k ? 'true' : undefined}>
-            {orden.map((a) => (
-              <li><a class="ph" href={rutaArtista(a.id, lang)} tabindex={k ? -1 : undefined} draggable="false">
-                <span class="fr"><Image src={a.data.retrato} alt="" widths={[240, 360]} sizes="(max-width: 760px) 42vw, 15rem" loading="lazy" draggable="false" /></span>
-                <span class="nm">{a.data.nombre}</span>
-                <span class="rl">{(lang === 'en' && a.data.rol_en) || a.data.rol}</span>
-              </a></li>
+  {lista.map((sec) => {
+    if (sec.tipo === 'portada') return (
+      <Fragment>
+      <section class="portada wrap" data-tono="claro" {...blok(sec.sb)} aria-labelledby="h-portada">
+        <h1 id="h-portada">
+          <span class="sr">artists.bcn. </span>
+          <span class="marca" aria-hidden="true">{[...'artists.bcn'].map((c, i) => <span class="l" style={`--i:${i}`}>{c}</span>)}</span>
+          <span class="fila-claim"><span class="claim">{tx.claim}</span><MarcaAnimada /></span>
+        </h1>
+      </section>
+      <script is:inline>
+        (function () {
+          var h = document.documentElement;
+          if (!h.classList.contains('intro')) return;
+          var s = document.querySelector('.fila-claim .simbolo');
+          if (!s) { h.classList.add('intro-fin'); return; }
+          scrollTo(0, 0);
+          var r = s.getBoundingClientRect();
+          var k = Math.min(innerWidth, innerHeight) * 0.34 / r.width;
+          s.style.translate = (innerWidth / 2 - (r.left + r.width / 2)) + 'px ' + (innerHeight / 2 - (r.top + r.height / 2)) + 'px';
+          s.style.scale = k;
+          setTimeout(function () { h.classList.add('intro-fin'); s.style.translate = ''; s.style.scale = ''; }, 4000);
+        })();
+      </script>
+      </Fragment>
+    );
+    if (sec.tipo === 'carrusel_artistas') return (
+      <section class="voces" data-tono="claro" aria-labelledby="h-voces">
+        <div class="wrap voces-hd" {...blok(sec.sb)}>
+          <h2 id="h-voces" class="rotulo">{tx.nuestrasVoces}</h2>
+          <a class="enlace solo-escritorio" href={ruta('artistas', lang)}>{tx.verTodos} →</a>
+        </div>
+        <div class="mq" aria-label={tx.artistasTitulo}>
+          <div class="mq-track">
+            {[0, 1].map((k) => (
+              <ul class="mq-set" aria-hidden={k ? 'true' : undefined}>
+                {ordenCarrusel(sec.artistas).map((a) => (
+                  <li><a class="ph" href={rutaArtista(a.id, lang)} tabindex={k ? -1 : undefined} draggable="false">
+                    <span class="fr"><Image src={a.data.retrato} alt="" widths={[240, 360]} sizes="(max-width: 760px) 42vw, 15rem" loading="lazy" draggable="false" /></span>
+                    <span class="nm">{a.data.nombre}</span>
+                    <span class="rl">{(lang === 'en' && a.data.rol_en) || a.data.rol}</span>
+                  </a></li>
+                ))}
+              </ul>
             ))}
-          </ul>
-        ))}
-      </div>
-    </div>
-    <p class="wrap voces-pie solo-movil"><a class="enlace" href={ruta('artistas', lang)}>{tx.verTodos} →</a></p>
-  </section>
-
-  {destacadas.length > 0 && (
-    <section class="wrap destacada" data-tono="claro" aria-labelledby="h-criticas">
-      <h2 id="h-criticas" class="rotulo" {...AJUSTES}>{tx.dice}</h2>
-      <div class="citas dos">{destacadas.map((c) => <Cita c={c} a={porId.get(c.data.artista.id)} lang={lang} />)}</div>
-      <p><a class="enlace" href={ruta('criticas', lang)}>{tx.leerMas} →</a></p>
-    </section>
-  )}
-
-  <section class="wrap texto-sec" data-tono="claro" {...AJUSTES} aria-labelledby="h-nosotros">
-    <h2 id="h-nosotros" class="rotulo">{tx.nav.nosotros}</h2>
-    <div>
-      <p class="grande letras">{tx.nosotrosTitulo}.</p>
-      <p><b>artists.bcn</b> {tx.nosotrosResumen.replace('{fundacion}', String(CONTACTO.fundacion)).replace('{fundadora}', CONTACTO.fundadora)}</p>
-      <p><a class="enlace" href={ruta('nosotros', lang)}>{tx.nosotrosLeer} →</a></p>
-    </div>
-  </section>
+          </div>
+        </div>
+        <p class="wrap voces-pie solo-movil"><a class="enlace" href={ruta('artistas', lang)}>{tx.verTodos} →</a></p>
+      </section>
+    );
+    if (sec.tipo === 'criticas_destacadas') return destacadas.length > 0 && (
+      <section class="wrap destacada" data-tono="claro" aria-labelledby="h-criticas">
+        <h2 id="h-criticas" class="rotulo" {...blok(sec.sb)}>{tx.dice}</h2>
+        <div class="citas dos">{destacadas.map((c) => <Cita c={c} a={porId.get(c.data.artista.id)} lang={lang} />)}</div>
+        <p><a class="enlace" href={ruta('criticas', lang)}>{tx.leerMas} →</a></p>
+      </section>
+    );
+    if (sec.tipo === 'resumen_nosotros') return (
+      <section class="wrap texto-sec" data-tono="claro" {...blok(sec.sb)} aria-labelledby="h-nosotros">
+        <h2 id="h-nosotros" class="rotulo">{tx.nav.nosotros}</h2>
+        <div>
+          <p class="grande letras">{tx.nosotrosTitulo}.</p>
+          <p><b>artists.bcn</b> {tx.nosotrosResumen.replace('{fundacion}', String(CONTACTO.fundacion)).replace('{fundadora}', CONTACTO.fundadora)}</p>
+          <p><a class="enlace" href={ruta('nosotros', lang)}>{tx.nosotrosLeer} →</a></p>
+        </div>
+      </section>
+    );
+  })}
 
 </Base>
