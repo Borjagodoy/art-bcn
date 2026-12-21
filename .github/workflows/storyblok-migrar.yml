@@ -1,0 +1,24 @@
+# Migración única del contenido del repo a Storyblok (se lanza a mano desde la pestaña Actions).
+# Necesita el secreto STORYBLOK_TOKEN (personal access token de Storyblok) en Settings > Secrets and variables > Actions.
+name: Migrar contenido a Storyblok
+on:
+  workflow_dispatch:
+    inputs:
+      space:
+        description: ID del espacio de Storyblok
+        required: true
+jobs:
+  migrar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Subir bloques, fotos, CV y contenido
+        env:
+          STORYBLOK_TOKEN: ${{ secrets.STORYBLOK_TOKEN }}
+          STORYBLOK_SPACE: ${{ inputs.space }}
+        run: node scripts/storyblok/subir.mjs

@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import concha from '../assets/nosotros/concha-alhambra.jpg';
@@ -14,6 +14,8 @@ if (!pagina) throw new Error(`Falta src/content/paginas/nosotros.${lang}.md`);
 const { Content } = await render(pagina);
 const fotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/nosotros/familia-*.jpg', { eager: true })).map((m) => m.default);
 const otro = lang === 'es' ? 'en' : 'es';
+const p = pagina.data;
+const ogImg = p.seo_imagen ? (await getImage({ src: p.seo_imagen, width: 1200, height: 630, fit: 'cover', format: 'jpg' })).src : undefined;
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -24,7 +26,7 @@ const jsonld = [
   },
 ];
 ---
-<Base lang={lang} title={`${pagina.data.titulo} · artists.bcn`} description={pagina.data.descripcion ?? tx.meta.homeDesc} alt={ruta('nosotros', otro)} activa="nosotros" jsonld={jsonld}>
+<Base lang={lang} title={p.seo_titulo || `${p.titulo} · artists.bcn`} description={p.seo_descripcion || p.descripcion || tx.meta.homeDesc} image={ogImg} noindex={p.noindex} canonical={p.canonical} alt={ruta('nosotros', otro)} activa="nosotros" jsonld={jsonld}>
   <h1 class="sr">{tx.nosotrosTitulo}</h1>
   <div class="wrap dos-col nos" style="align-items:start">
     <figure class="foto-bn">

@@ -1,6 +1,20 @@
+import textos from './textos.json' with { type: 'json' };
+
 export type Lang = 'es' | 'en';
 
-export const CONTACTO = {
+/** Textos editados en Storyblok (src/lib/textos.json, lo escribe scripts/storyblok/bajar.mjs) por encima de los de este archivo. */
+function mezclar<T>(base: T, extra: unknown): T {
+  if (!extra || typeof extra !== 'object') return base;
+  const out: any = { ...base };
+  for (const [k, v] of Object.entries(extra)) {
+    if (!(k in out)) continue;
+    out[k] = Array.isArray(v) ? v : v && typeof v === 'object' ? mezclar(out[k], v) : typeof v === typeof out[k] ? v : out[k];
+  }
+  return out;
+}
+
+
+export const CONTACTO = mezclar({
   email: 'hola@artistsbcn.com',
   emailGeneral: 'hola@artistsbcn.com',
   telefono: '+34 636 903 506',
@@ -8,7 +22,19 @@ export const CONTACTO = {
   ciudad: 'Barcelona',
   fundacion: 2010,
   fundadora: 'Concha Alhambra',
-};
+}, textos.contacto);
+
+/** SEO global editable en Storyblok (ajustes, pestaña SEO). */
+export const SEO = mezclar(
+  {
+    og: { defecto: '/og.jpg', inicio: '', artistas: '', criticas: '' },
+    noindex_todo: false,
+    redes: [] as string[],
+    temas: ['Ópera', 'Opera', 'Música clásica', 'Artist management'],
+    noindex_rutas: [] as string[],
+  },
+  (textos as any).seo,
+);
 
 export const CUERDAS = ['soprano', 'mezzosoprano', 'tenor', 'baritono', 'bajo-baritono', 'direccion'] as const;
 export type Cuerda = (typeof CUERDAS)[number];
@@ -155,7 +181,7 @@ const en: typeof es = {
   },
 };
 
-export const t = { es, en };
+export const t = { es: mezclar(es, textos.es), en: mezclar(en, textos.en) };
 
 /** Rutas equivalentes en cada idioma. */
 const RUTAS = {

@@ -4,7 +4,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "storyblok:bajar": "node scripts/storyblok/bajar.mjs",
+    "storyblok:subir": "node scripts/storyblok/subir.mjs",
+    "prebuild": "node scripts/storyblok/bajar.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
@@ -13,5 +16,8 @@
     "sharp": "^0.35.6"
   },
   "type": "module",
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
 }
