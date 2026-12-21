@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
+import { blok } from '../lib/storyblok';
 import Base from '../layouts/Base.astro';
 import Cita from '../components/Cita.astro';
 import Video from '../components/Video.astro';
@@ -57,10 +58,10 @@ const jsonld = [
 ];
 ---
 <Base lang={lang} tema="light" soloClaro title={seoTitulo || `${d.nombre} · ${rol} · artists.bcn`} noindex={seo?.noindex} canonical={seo?.canonical} description={desc} alt={rutaArtista(a.id, otro)} activa="artistas" image={banner.src} type="profile" jsonld={jsonld}>
-  <div class="banner" data-artista={a.id}>
+  <div class="banner" data-artista={a.id} {...blok(d.sb)}>
     <Image src={d.banner} alt={`${d.nombre}`} widths={[640, 960, 1440, 1600]} sizes="100vw" loading="eager" fetchpriority="high" style={`object-position:${d.foco_banner}`} />
   </div>
-  <div class="wrap">
+  <div class="wrap" {...blok(d.sb)}>
     <header class="ficha-hd">
       <div>
         <h1>{lineas.map((l, k) => <>{k > 0 && <br />}<span class="linea">{l}</span></>)}</h1>
@@ -87,7 +88,7 @@ const jsonld = [
           <section class="lado" data-artista={a.id} aria-labelledby="h-rep">
             <h2 id="h-rep">{tx.repertorio}</h2>
             {d.repertorio.map((r) => (
-              <div class="rep">
+              <div class="rep" {...blok(r.sb)}>
                 {d.repertorio.length > 1 && <h3>{(lang === 'en' && r.tipo_en) || r.tipo}</h3>}
                 <ul>
                   {r.obras.map((o) => { const p = obraPartes(o); return p.tipo === 'autor' ? <li class="seguido"><i>{p.titulo}</i>{p.extra && <>, {p.extra}</>}</li> : <li><i>{p.titulo}</i>{p.extra && <span>{p.extra}</span>}</li>; })}
@@ -118,7 +119,7 @@ const jsonld = [
           <div class="citas dos">{criticas.map((c) => <Cita c={c} a={a} lang={lang} enlace={false} />)}</div>
         </section>
       )}
-      {d.cuerda !== 'direccion' && <p class="ver-cuerda"><a class="enlace" href={rutaCuerda(d.cuerda, lang)}>{lang === 'es' ? `Ver más ${nombreCuerda}` : `See more ${nombreCuerda}`} →</a></p>}
+      {d.cuerda !== 'direccion' && <p class="ver-cuerda"><a class="enlace" href={rutaCuerda(d.cuerda, lang)}>{tx.verMas.replace('{cuerda}', nombreCuerda)} →</a></p>}
     </div>
   </div>
   )}

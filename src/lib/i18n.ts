@@ -69,6 +69,8 @@ const es = {
   enLa: 'en',
   nosotrosTitulo: 'No somos sólo una agencia',
   nosotrosLeer: 'Conócenos',
+  nosotrosResumen:
+    'nace en Barcelona en {fundacion}, de la mano de {fundadora}. Desde el primer día trabajamos junto a cada artista, con cercanía y honestidad, porque creemos que una carrera se construye en equipo.',
   familia: 'Os presento a parte de mi familia… ¡Sois bienvenidos!',
   artistasTitulo: 'Artistas',
   artistasIntro: 'Voces y batutas que representamos en exclusiva o como agencia general. Elige una cuerda o recorre el elenco completo.',
@@ -84,6 +86,7 @@ const es = {
   dossier: 'Solicitar dossier',
   web: 'Web oficial',
   masCuerda: 'Más voces de la cuerda',
+  verMas: 'Ver más {cuerda}',
   anterior: 'Anterior',
   siguiente: 'Siguiente',
   volver: 'Todos los artistas',
@@ -140,6 +143,8 @@ const en: typeof es = {
   enLa: 'at',
   nosotrosTitulo: 'More than an agency',
   nosotrosLeer: 'About us',
+  nosotrosResumen:
+    'was founded in Barcelona in {fundacion} by {fundadora}. From day one, we have worked side by side with every artist, with closeness and honesty, because we believe a career is built as a team.',
   familia: 'Meet some of my family… You’re all welcome!',
   artistasTitulo: 'Artists',
   artistasIntro: 'Singers and conductors we represent worldwide or as general management. Choose a voice type or browse the full roster.',
@@ -155,6 +160,7 @@ const en: typeof es = {
   dossier: 'Request press kit',
   web: 'Official website',
   masCuerda: 'More voices',
+  verMas: 'See more {cuerda}',
   anterior: 'Previous',
   siguiente: 'Next',
   volver: 'All artists',

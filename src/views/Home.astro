@@ -4,6 +4,7 @@ import Cita from '../components/Cita.astro';
 import MarcaAnimada from '../components/MarcaAnimada.astro';
 import { Image } from 'astro:assets';
 import { getArtistas, getCriticas, mezcla } from '../lib/datos';
+import { AJUSTES } from '../lib/storyblok';
 import { SEO, CONTACTO, mailto, ruta, rutaArtista, t, type Lang } from '../lib/i18n';
 import { SITE } from '../../astro.config.mjs';
 
@@ -31,7 +32,7 @@ const jsonld = [
     try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && !sessionStorage.getItem('intro-vista')) { document.documentElement.classList.add('intro'); sessionStorage.setItem('intro-vista', '1'); } } catch (e) {}
   </script>
   <div class="intro-velo" aria-hidden="true"></div>
-  <section class="portada wrap" data-tono="claro" aria-labelledby="h-portada">
+  <section class="portada wrap" data-tono="claro" {...AJUSTES} aria-labelledby="h-portada">
     <h1 id="h-portada">
       <span class="sr">artists.bcn. </span>
       <span class="marca" aria-hidden="true">{[...'artists.bcn'].map((c, i) => <span class="l" style={`--i:${i}`}>{c}</span>)}</span>
@@ -54,7 +55,7 @@ const jsonld = [
   </script>
 
   <section class="voces" data-tono="claro" aria-labelledby="h-voces">
-    <div class="wrap voces-hd">
+    <div class="wrap voces-hd" {...AJUSTES}>
       <h2 id="h-voces" class="rotulo">{tx.nuestrasVoces}</h2>
       <a class="enlace solo-escritorio" href={ruta('artistas', lang)}>{tx.verTodos} →</a>
     </div>
@@ -78,19 +79,17 @@ const jsonld = [
 
   {destacadas.length > 0 && (
     <section class="wrap destacada" data-tono="claro" aria-labelledby="h-criticas">
-      <h2 id="h-criticas" class="rotulo">{tx.dice}</h2>
+      <h2 id="h-criticas" class="rotulo" {...AJUSTES}>{tx.dice}</h2>
       <div class="citas dos">{destacadas.map((c) => <Cita c={c} a={porId.get(c.data.artista.id)} lang={lang} />)}</div>
       <p><a class="enlace" href={ruta('criticas', lang)}>{tx.leerMas} →</a></p>
     </section>
   )}
 
-  <section class="wrap texto-sec" data-tono="claro" aria-labelledby="h-nosotros">
+  <section class="wrap texto-sec" data-tono="claro" {...AJUSTES} aria-labelledby="h-nosotros">
     <h2 id="h-nosotros" class="rotulo">{tx.nav.nosotros}</h2>
     <div>
       <p class="grande letras">{tx.nosotrosTitulo}.</p>
-      <p><b>artists.bcn</b> {lang === 'es'
-        ? `nace en Barcelona en ${CONTACTO.fundacion}, de la mano de ${CONTACTO.fundadora}. Desde el primer día trabajamos junto a cada artista, con cercanía y honestidad, porque creemos que una carrera se construye en equipo.`
-        : `was founded in Barcelona in ${CONTACTO.fundacion} by ${CONTACTO.fundadora}. From day one, we have worked side by side with every artist, with closeness and honesty, because we believe a career is built as a team.`}</p>
+      <p><b>artists.bcn</b> {tx.nosotrosResumen.replace('{fundacion}', String(CONTACTO.fundacion)).replace('{fundadora}', CONTACTO.fundadora)}</p>
       <p><a class="enlace" href={ruta('nosotros', lang)}>{tx.nosotrosLeer} →</a></p>
     </div>
   </section>
