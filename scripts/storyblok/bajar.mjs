@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { stringify } from 'yaml';
 import sharp from 'sharp';
-import { CDN, espera, textosPlanos } from './comun.mjs';
+import { CDN, PAGINAS, SECCIONES, espera, texto, textosAjustes } from './comun.mjs';
 
 const TOKEN = process.env.STORYBLOK_ACCESS_TOKEN;
 const VERSION = process.env.STORYBLOK_VERSION === 'draft' ? 'draft' : 'published';
@@ -101,6 +101,7 @@ vaciar(D.artEn, (f) => f.endsWith('.md'));
 vaciar(D.img);
 vaciar(D.cv, (f) => f.endsWith('.pdf'));
 for (const s of artES) {
+  if (s.is_startpage || s.content?.component !== 'artista') continue;
   const c = s.content, e = enDe[s.uuid] ?? {};
   slugDe[s.uuid] = s.slug;
   const okR = await imagen(c.retrato, path.join(D.img, `${s.slug}-retrato.jpg`));
@@ -151,38 +152,69 @@ for (const s of artES) {
   const bioEn = distinto(e.bio, c.bio);
   if (bioEn) fs.writeFileSync(path.join(D.artEn, `${s.slug}.md`), md({ nombre: c.nombre }, bioEn));
 }
-console.log(`[storyblok] ${artES.length} artistas`);
+console.log(`[storyblok] ${artES.filter((s) => s.content?.component === 'artista').length} artistas`);
 
-// --- Críticas
-const [criES, criEN] = await Promise.all([todas('criticas/'), todas('criticas/', 'en')]);
-const criEn = Object.fromEntries(criEN.map((s) => [s.uuid, s.content]));
-vaciar(D.cri, (f) => f.endsWith('.md'));
+// --- Textos de la web (src/lib/textos.json): ajustes comunes + textos y secciones de cada página
+const out = { es: {}, en: {}, contacto: {}, seo: { og: {} }, paginas: {} };
+const poner = (obj, ruta, v) => { let o = obj; for (const k of ruta.slice(0, -1)) o = o[k] ??= {}; o[ruta.at(-1)] = v; };
+const publicado = (slug) => slug && fs.existsSync(path.join(D.art, `${slug}.md`));
+const porUid = (lista) => Object.fromEntries((lista ?? []).map((b) => [b._uid, b]));
+vaciar(D.og);
+
+// Críticas: salen de los bloques "Artista y sus críticas", en el orden en que están.
 let nCri = 0;
-for (const s of criES) {
-  const c = s.content, e = criEn[s.uuid] ?? {};
-  const artista = slugDe[c.artista];
-  if (!artista || !fs.existsSync(path.join(D.art, `${artista}.md`))) { console.warn(`[storyblok] Crítica ${s.slug}: su artista no está publicado, se omite.`); continue; }
-  fs.writeFileSync(path.join(D.cri, `${s.slug}.md`), md({
-    artista,
-    medio: c.medio,
-    autor: c.autor || undefined,
-    obra: c.obra,
-    obra_en: distinto(e.obra, c.obra),
-    teatro: c.teatro,
-    teatro_en: distinto(e.teatro, c.teatro),
-    fecha: (c.fecha ?? '').slice(0, 10),
-    orden: Number(c.orden) || 100,
-    destacada_home: !!c.destacada_home,
-    destacada_ficha: !!c.destacada_ficha,
-    en_pagina_criticas: c.en_pagina_criticas !== false,
-    resaltar: c.resaltar || undefined,
-    sb: sbDe(s, c),
-    cita_es: c.cita,
-    cita_en: e.cita || c.cita,
-  }));
-  nCri++;
+const nPorArtista = {};
+function escribirCriticas(story, grupo, grupoEn) {
+  const artista = slugDe[grupo.artista];
+  if (!publicado(artista)) { console.warn('[storyblok] Hay críticas de un artista no publicado o sin elegir; se omiten.'); return; }
+  const en = porUid(grupoEn?.criticas);
+  for (const c of grupo.criticas ?? []) {
+    const e = en[c._uid] ?? {};
+    nCri++;
+    const n = (nPorArtista[artista] = (nPorArtista[artista] ?? 0) + 1);
+    fs.writeFileSync(path.join(D.cri, `${artista}-${n}.md`), md({
+      artista,
+      medio: c.medio,
+      autor: c.autor || undefined,
+      obra: c.obra,
+      obra_en: distinto(e.obra, c.obra),
+      teatro: c.teatro,
+      teatro_en: distinto(e.teatro, c.teatro),
+      fecha: (c.fecha ?? '').slice(0, 10),
+      orden: nCri,
+      destacada_home: !!c.destacada_home,
+      destacada_ficha: !!c.destacada_ficha,
+      en_pagina_criticas: c.en_pagina_criticas !== false,
+      resaltar: c.resaltar || undefined,
+      sb: sbDe(story, c),
+      cita_es: c.cita,
+      cita_en: e.cita || c.cita,
+    }));
+  }
 }
-console.log(`[storyblok] ${nCri} críticas`);
+
+/** Recorre las secciones de una página: guarda sus textos y devuelve su orden para las plantillas. */
+function seccionesDe(story, storyEn) {
+  const en = porUid(storyEn?.content?.secciones);
+  const lista = [];
+  for (const b of story.content.secciones ?? []) {
+    const def = SECCIONES[b.component];
+    if (!def) continue;
+    const e = en[b._uid] ?? {};
+    const info = { tipo: b.component, sb: sbDe(story, b) };
+    for (const k of def.claves) {
+      if (k === '@carrusel') info.artistas = (b.artistas ?? []).map((u) => slugDe[u]).filter(publicado);
+      else if (k === '@criticas') escribirCriticas(story, b, e);
+      else if (!k.startsWith('@')) {
+        const x = texto(k);
+        if (b[x.nombre]) poner(out.es, x.ruta, b[x.nombre]);
+        if (e[x.nombre]) poner(out.en, x.ruta, e[x.nombre]);
+      }
+    }
+    lista.push(info);
+  }
+  return lista;
+}
 
 // --- Nosotros
 try {
@@ -200,14 +232,19 @@ try {
     canonical: sb.canonical || undefined,
   });
   if (sb.noindex) noindexRutas.push('/nosotros/', '/en/about/');
-  fs.writeFileSync(path.join(D.pag, 'nosotros.es.md'), md({ titulo: c.titulo, descripcion: c.descripcion, ...seoPag(sb) }, c.texto));
-  fs.writeFileSync(path.join(D.pag, 'nosotros.en.md'), md({ titulo: e.titulo || c.titulo, descripcion: e.descripcion || c.descripcion, ...seoPag({ titulo: distinto(sbEn.titulo, sb.titulo), descripcion: distinto(sbEn.descripcion, sb.descripcion) }) }, e.texto || c.texto));
-  if (url(c.foto)) await imagen(c.foto, path.join(D.nos, 'concha-alhambra.jpg'));
-  if (c.familia?.length) {
+  const secciones = seccionesDe(es, en);
+  const tf = (c.secciones ?? []).find((b) => b.component === 'texto_con_foto');
+  const tfEn = porUid(e.secciones)[tf?._uid] ?? {};
+  const gal = (c.secciones ?? []).find((b) => b.component === 'galeria_fotos');
+  fs.writeFileSync(path.join(D.pag, 'nosotros.es.md'), md({ titulo: c.titulo, descripcion: c.descripcion, ...seoPag(sb) }, tf?.texto ?? ''));
+  fs.writeFileSync(path.join(D.pag, 'nosotros.en.md'), md({ titulo: e.titulo || c.titulo, descripcion: e.descripcion || c.descripcion, ...seoPag({ titulo: distinto(sbEn.titulo, sb.titulo), descripcion: distinto(sbEn.descripcion, sb.descripcion) }) }, tfEn.texto || tf?.texto || ''));
+  if (url(tf?.foto)) await imagen(tf.foto, path.join(D.nos, 'concha-alhambra.jpg'));
+  if (gal?.fotos?.length) {
     vaciar(D.nos, (f) => f.startsWith('familia-'));
     let i = 1;
-    for (const a of c.familia) if (await imagen(a, path.join(D.nos, `familia-${i}.jpg`))) i++;
+    for (const a of gal.fotos) if (await imagen(a, path.join(D.nos, `familia-${i}.jpg`))) i++;
   }
+  out.paginas.nosotros = { secciones };
   console.log('[storyblok] Nosotros');
 } catch (err) {
   console.warn(`[storyblok] Nosotros no disponible (${err.message}); se usa la del repo.`);
@@ -216,25 +253,48 @@ try {
 // --- Textos y ajustes
 try {
   const [es, en] = await Promise.all([una('ajustes'), una('ajustes', 'en')]);
-  const out = { es: {}, en: {}, contacto: {}, seo: { og: {} } };
-  vaciar(D.og);
-  for (const k of ['defecto', 'inicio', 'artistas', 'criticas']) {
-    if (await imagen(es.content[`og_${k}`], path.join(D.og, `${k}.jpg`))) out.seo.og[k] = `/og/${k}.jpg`;
-  }
+  if (await imagen(es.content.og_defecto, path.join(D.og, 'defecto.jpg'))) out.seo.og.defecto = '/og/defecto.jpg';
   out.seo.noindex_todo = !!es.content.noindex_todo;
   out.seo.redes = lineas(es.content.org_redes);
   out.seo.temas = lineas(es.content.org_temas);
-  const poner = (obj, ruta, v) => { let o = obj; for (const k of ruta.slice(0, -1)) o = o[k] ??= {}; o[ruta.at(-1)] = v; };
-  for (const x of textosPlanos()) {
+  for (const x of textosAjustes()) {
     const ves = es.content[x.nombre], ven = en.content[x.nombre];
     if (x.ruta[0] === 'contacto') { if (ves) out.contacto[x.ruta[1]] = ves; continue; }
     if (ves) poner(out.es, x.ruta, ves);
     if (ven) poner(out.en, x.ruta, ven);
   }
-  out.seo.noindex_rutas = noindexRutas;
   out._sb = sbDe(es, es.content);
-  fs.writeFileSync(path.join(RAIZ, 'src/lib/textos.json'), JSON.stringify(out, null, 2) + '\n');
-  console.log('[storyblok] Textos y ajustes');
+  console.log('[storyblok] Textos y ajustes comunes');
 } catch (err) {
   console.warn(`[storyblok] Ajustes no disponibles (${err.message}); se usan los textos del repo.`);
 }
+
+// --- Páginas (Inicio, Artistas, Críticas)
+for (const [clave, p] of Object.entries(PAGINAS)) {
+  try {
+    let es, en;
+    if (p.carpeta) {
+      es = artES.find((s) => s.is_startpage);
+      en = artEN.find((s) => s.is_startpage);
+      if (!es) throw new Error('sin página de inicio en la carpeta');
+    } else {
+      [es, en] = await Promise.all([una(p.story), una(p.story, 'en')]);
+    }
+    const c = es.content, e = en?.content ?? {};
+    if (clave === 'criticas') vaciar(D.cri, (f) => f.endsWith('.md'));
+    out.paginas[clave] = { sb: sbDe(es, c), secciones: seccionesDe(es, en) };
+    for (const k of p.seo) {
+      if (k === '@og') { if (await imagen(c.og_imagen, path.join(D.og, `${clave}.jpg`))) out.seo.og[clave] = `/og/${clave}.jpg`; continue; }
+      const x = texto(k);
+      if (c[x.nombre]) poner(out.es, x.ruta, c[x.nombre]);
+      if (e[x.nombre]) poner(out.en, x.ruta, e[x.nombre]);
+    }
+    console.log(`[storyblok] Página ${p.nombre}`);
+  } catch (err) {
+    console.warn(`[storyblok] ${p.nombre} no disponible (${err.message}); se usan los textos del repo.`);
+  }
+}
+console.log(`[storyblok] ${nCri} críticas`);
+
+out.seo.noindex_rutas = noindexRutas;
+fs.writeFileSync(path.join(RAIZ, 'src/lib/textos.json'), JSON.stringify(out, null, 2) + '\n');
