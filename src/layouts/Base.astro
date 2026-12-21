@@ -17,6 +17,8 @@ interface Props {
   image?: string;
   jsonld?: object[];
   type?: string;
+  noindex?: boolean;
+  canonical?: string;
 }
 const { lang, alt, activa, tema = 'dark', soloClaro = false, ...seo } = Astro.props;
 const tx = t[lang];

@@ -9,6 +9,10 @@ La web sigue siendo estática. Storyblok es el sitio donde se edita; antes de ca
 - **Críticas** (carpeta `criticas/`), enlazadas a su artista.
 - **Nosotros** (story `nosotros`): texto, foto principal y fotos de la familia.
 - **Textos y ajustes** (story `ajustes`): todos los textos fijos de la web, el SEO y los datos de contacto.
+- **SEO**, todo configurable:
+  - Cada artista y Nosotros tienen un bloque opcional **SEO**: título y descripción para Google (ES/EN), imagen al compartir en redes, "ocultar en Google" (noindex, también lo saca del sitemap) y URL canónica. Vacío = automático (título con nombre y cuerda, descripción con la primera frase de la bio, imagen del banner).
+  - En **Textos y ajustes → SEO**: título y descripción de Inicio, Artistas y Críticas (ES/EN), imagen para redes por defecto y por página, "ocultar toda la web" (útil mientras se prueba en Vercel), perfiles en redes y temas de la agencia para los datos estructurados (schema.org Organization).
+  - El resto del schema.org (Person, BreadcrumbList…) se genera solo con los datos de cada ficha.
 - Inglés: traducción por campo (selector de idioma arriba en el editor). Si un campo no se traduce, sale el español.
 
 ## Variables

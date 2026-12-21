@@ -32,6 +32,10 @@ const pestanaDe = (ruta) => PESTANAS[ruta[0]] ?? 'Textos';
 
 const opciones = (lista) => lista.map((v) => ({ name: t.es.cuerdas[v] ?? v, value: v }));
 
+const campoSeo = (pos) => ({
+  seo: { type: 'bloks', restrict_components: true, component_whitelist: ['seo'], maximum: 1, pos, display_name: 'SEO (opcional)' },
+});
+
 /** Esquema de bloques de Storyblok. Cada clave es un componente. */
 export function componentes() {
   const textos = textosPlanos();
@@ -52,6 +56,20 @@ export function componentes() {
       pos: pos++,
     };
   }
+
+  pos = 1000;
+  const seoGlobal = {
+    og_defecto: { type: 'asset', filetypes: ['images'], display_name: 'Imagen para redes por defecto (1200×630)' },
+    og_inicio: { type: 'asset', filetypes: ['images'], display_name: 'Imagen para redes · Inicio' },
+    og_artistas: { type: 'asset', filetypes: ['images'], display_name: 'Imagen para redes · Artistas' },
+    og_criticas: { type: 'asset', filetypes: ['images'], display_name: 'Imagen para redes · Críticas' },
+    noindex_todo: { type: 'boolean', display_name: 'Ocultar TODA la web en Google (para pruebas)' },
+    org_redes: { type: 'textarea', display_name: 'Perfiles de la agencia en redes (un enlace por línea, para Google)' },
+    org_temas: { type: 'textarea', display_name: 'Temas de la agencia para Google (uno por línea)' },
+  };
+  for (const [k, v] of Object.entries(seoGlobal)) esquemaAjustes[k] = { ...v, pos: pos++ };
+  const tabSeo = Object.values(esquemaAjustes).find((f) => f.type === 'tab' && f.display_name === 'SEO');
+  if (tabSeo) tabSeo.keys.push(...Object.keys(seoGlobal));
 
   return [
     {
@@ -82,6 +100,21 @@ export function componentes() {
         videos: { type: 'textarea', pos: 11, display_name: 'Vídeos de YouTube (un enlace por línea)' },
         web: { type: 'text', translatable: true, pos: 12, display_name: 'Web oficial' },
         cv: { type: 'asset', filetypes: ['texts'], translatable: true, pos: 13, display_name: 'CV en PDF' },
+        ...campoSeo(14),
+      },
+    },
+    {
+      name: 'seo',
+      display_name: 'SEO de la página',
+      is_root: false,
+      is_nestable: true,
+      preview_field: 'titulo',
+      schema: {
+        titulo: { type: 'text', translatable: true, pos: 0, display_name: 'Título para Google (vacío = automático)', max_length: 70 },
+        descripcion: { type: 'textarea', translatable: true, pos: 1, display_name: 'Descripción para Google (vacío = automática)', max_length: 160 },
+        imagen: { type: 'asset', filetypes: ['images'], pos: 2, display_name: 'Imagen al compartir en redes (1200×630)' },
+        noindex: { type: 'boolean', pos: 3, display_name: 'Ocultar en Google (noindex)' },
+        canonical: { type: 'text', pos: 4, display_name: 'URL canónica (solo si es otra)' },
       },
     },
     {
@@ -128,6 +161,7 @@ export function componentes() {
         texto: { type: 'markdown', required: true, translatable: true, pos: 2, display_name: 'Texto', rich_markdown: false },
         foto: { type: 'asset', filetypes: ['images'], required: true, pos: 3, display_name: 'Foto principal' },
         familia: { type: 'multiasset', filetypes: ['images'], pos: 4, display_name: 'Fotos de "la familia"' },
+        ...campoSeo(5),
       },
     },
     {

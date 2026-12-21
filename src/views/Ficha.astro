@@ -22,10 +22,13 @@ const criticas = (await getCriticas())
 const lineas = d.lineas_nombre ?? [d.nombre];
 const web = (lang === 'en' && d.web_en) || d.web;
 const otro = lang === 'es' ? 'en' : 'es';
-const desc = bio.trim() ? resumen(bio) : `${d.nombre}, ${rol.toLowerCase()}. ${tx.sector} · artists.bcn`;
+const seo = d.seo;
+const seoTitulo = (lang === 'en' && seo?.titulo_en) || seo?.titulo;
+const seoDesc = (lang === 'en' && seo?.descripcion_en) || seo?.descripcion;
+const desc = seoDesc || (bio.trim() ? resumen(bio) : `${d.nombre}, ${rol.toLowerCase()}. ${tx.sector} · artists.bcn`);
 const url = new URL(rutaArtista(a.id, lang), SITE).href;
 const cvPrincipal = lang === 'en' ? d.cv_en ?? d.cv_es : d.cv_es ?? d.cv_en;
-const banner = await getImage({ src: d.banner, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const banner = await getImage({ src: seo?.imagen ?? d.banner, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 
 const jsonld = [
   {
@@ -53,7 +56,7 @@ const jsonld = [
   },
 ];
 ---
-<Base lang={lang} tema="light" soloClaro title={`${d.nombre} · ${rol} · artists.bcn`} description={desc} alt={rutaArtista(a.id, otro)} activa="artistas" image={banner.src} type="profile" jsonld={jsonld}>
+<Base lang={lang} tema="light" soloClaro title={seoTitulo || `${d.nombre} · ${rol} · artists.bcn`} noindex={seo?.noindex} canonical={seo?.canonical} description={desc} alt={rutaArtista(a.id, otro)} activa="artistas" image={banner.src} type="profile" jsonld={jsonld}>
   <div class="banner" data-artista={a.id}>
     <Image src={d.banner} alt={`${d.nombre}`} widths={[640, 960, 1440, 1600]} sizes="100vw" loading="eager" fetchpriority="high" style={`object-position:${d.foco_banner}`} />
   </div>

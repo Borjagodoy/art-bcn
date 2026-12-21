@@ -4,7 +4,7 @@ import Cita from '../components/Cita.astro';
 import MarcaAnimada from '../components/MarcaAnimada.astro';
 import { Image } from 'astro:assets';
 import { getArtistas, getCriticas, mezcla } from '../lib/datos';
-import { CONTACTO, mailto, ruta, rutaArtista, t, type Lang } from '../lib/i18n';
+import { SEO, CONTACTO, mailto, ruta, rutaArtista, t, type Lang } from '../lib/i18n';
 import { SITE } from '../../astro.config.mjs';
 
 interface Props { lang: Lang }
@@ -25,7 +25,7 @@ const jsonld = [
   },
 ];
 ---
-<Base lang={lang} title={tx.meta.home} description={tx.meta.homeDesc} alt={ruta('inicio', otro)} activa="inicio" jsonld={jsonld}>
+<Base image={SEO.og.inicio || undefined} lang={lang} title={tx.meta.home} description={tx.meta.homeDesc} alt={ruta('inicio', otro)} activa="inicio" jsonld={jsonld}>
   <script is:inline slot="head">
     // PRUEBA intro: solo la primera vez que se entra en la portada en cada visita, y sin "reducir movimiento"
     try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && !sessionStorage.getItem('intro-vista')) { document.documentElement.classList.add('intro'); sessionStorage.setItem('intro-vista', '1'); } } catch (e) {}

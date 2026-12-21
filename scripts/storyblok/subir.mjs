@@ -182,6 +182,8 @@ async function ajustes() {
     content[x.nombre] = x.es;
     if (!x.sinTraducir) content[`${x.nombre}__i18n__en`] = x.en;
   }
+  content.og_defecto = await asset('public/og.jpg');
+  content.org_temas = ['Ópera', 'Opera', 'Música clásica', 'Artist management'].join('\n');
   await guardar({ name: 'Textos y ajustes', slug: 'ajustes', content });
   console.log('✓ Textos y ajustes');
 }

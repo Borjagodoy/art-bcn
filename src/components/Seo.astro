@@ -1,6 +1,6 @@
 ---
 import { SITE } from '../../astro.config.mjs';
-import { CONTACTO, t, type Lang } from '../lib/i18n';
+import { CONTACTO, SEO, t, type Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -11,12 +11,15 @@ interface Props {
   image?: string;
   jsonld?: object[];
   type?: string;
+  noindex?: boolean;
+  canonical?: string;
 }
-const { title, description, lang, path, alt, image = '/og.jpg', jsonld = [], type = 'website' } = Astro.props;
+const { title, description, lang, path, alt, image, jsonld = [], type = 'website', noindex = false, canonical } = Astro.props;
 const url = new URL(path, SITE).href;
+const ocultar = noindex || SEO.noindex_todo;
+const img = new URL(image || SEO.og.defecto || '/og.jpg', SITE).href;
 const es = lang === 'es' ? path : alt;
 const en = lang === 'en' ? path : alt;
-const img = new URL(image, SITE).href;
 
 const org = {
   '@context': 'https://schema.org',
@@ -31,13 +34,15 @@ const org = {
   email: CONTACTO.email,
   telephone: CONTACTO.telefonoHref,
   address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
-  knowsAbout: ['Ópera', 'Opera', 'Música clásica', 'Artist management'],
+  knowsAbout: SEO.temas,
+  ...(SEO.redes.length ? { sameAs: SEO.redes } : {}),
 };
 const ld = [org, ...jsonld];
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={url} />
+{ocultar && <meta name="robots" content="noindex, follow" />}
+<link rel="canonical" href={canonical || url} />
 {es && <link rel="alternate" hreflang="es" href={new URL(es, SITE).href} />}
 {en && <link rel="alternate" hreflang="en" href={new URL(en, SITE).href} />}
 {es && <link rel="alternate" hreflang="x-default" href={new URL(es, SITE).href} />}

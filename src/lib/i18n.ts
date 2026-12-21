@@ -8,7 +8,7 @@ function mezclar<T>(base: T, extra: unknown): T {
   const out: any = { ...base };
   for (const [k, v] of Object.entries(extra)) {
     if (!(k in out)) continue;
-    out[k] = v && typeof v === 'object' ? mezclar(out[k], v) : typeof v === typeof out[k] ? v : out[k];
+    out[k] = Array.isArray(v) ? v : v && typeof v === 'object' ? mezclar(out[k], v) : typeof v === typeof out[k] ? v : out[k];
   }
   return out;
 }
@@ -23,6 +23,18 @@ export const CONTACTO = mezclar({
   fundacion: 2010,
   fundadora: 'Concha Alhambra',
 }, textos.contacto);
+
+/** SEO global editable en Storyblok (ajustes, pestaña SEO). */
+export const SEO = mezclar(
+  {
+    og: { defecto: '/og.jpg', inicio: '', artistas: '', criticas: '' },
+    noindex_todo: false,
+    redes: [] as string[],
+    temas: ['Ópera', 'Opera', 'Música clásica', 'Artist management'],
+    noindex_rutas: [] as string[],
+  },
+  (textos as any).seo,
+);
 
 export const CUERDAS = ['soprano', 'mezzosoprano', 'tenor', 'baritono', 'bajo-baritono', 'direccion'] as const;
 export type Cuerda = (typeof CUERDAS)[number];

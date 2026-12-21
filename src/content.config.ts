@@ -27,6 +27,17 @@ const artistas = defineCollection({
         .array(z.object({ tipo: z.string(), tipo_en: z.string().optional(), obras: z.array(z.string()) }))
         .default([]),
       publicado: z.boolean().default(true),
+      seo: z
+        .object({
+          titulo: z.string().optional(),
+          titulo_en: z.string().optional(),
+          descripcion: z.string().optional(),
+          descripcion_en: z.string().optional(),
+          imagen: image().optional(),
+          noindex: z.boolean().default(false),
+          canonical: z.url().optional(),
+        })
+        .optional(),
     }),
 });
 
@@ -58,7 +69,16 @@ const criticas = defineCollection({
 
 const paginas = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/paginas' }),
-  schema: z.object({ titulo: z.string(), descripcion: z.string().optional() }),
+  schema: ({ image }) =>
+    z.object({
+      titulo: z.string(),
+      descripcion: z.string().optional(),
+      seo_titulo: z.string().optional(),
+      seo_descripcion: z.string().optional(),
+      seo_imagen: image().optional(),
+      noindex: z.boolean().default(false),
+      canonical: z.url().optional(),
+    }),
 });
 
 export const collections = { artistas, bios_en, criticas, paginas };
