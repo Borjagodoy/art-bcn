@@ -197,6 +197,20 @@ const anio = new Date().getFullYear();
     <script is:inline>
       // Editor visual de Storyblok: solo se carga dentro de Storyblok (la URL lleva ?_storyblok=…).
       if (/[?&]_storyblok=/.test(location.search)) {
+        // Solo se marcan los bloques del contenido que se está editando: un clic en otro (p. ej. la cabecera
+        // dentro de una ficha) haría que Storyblok cambiase de contenido y recargase la vista.
+        var actual = new URLSearchParams(location.search).get('_storyblok');
+        document.querySelectorAll('[data-blok-uid]').forEach(function (el) {
+          if (el.getAttribute('data-blok-uid').split('-')[0] !== actual) {
+            el.removeAttribute('data-blok-c');
+            el.removeAttribute('data-blok-uid');
+          }
+        });
+        // En el editor los enlaces no navegan: un clic sirve para elegir qué editar.
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a');
+          if (a) e.preventDefault();
+        }, true);
         var sb = document.createElement('script');
         sb.src = 'https://app.storyblok.com/f/storyblok-v2-latest.js';
         sb.onload = function () {
